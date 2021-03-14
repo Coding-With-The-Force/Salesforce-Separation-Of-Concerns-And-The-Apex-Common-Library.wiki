@@ -11,7 +11,7 @@ Table of Contents:
 3) Introduction to Design Patterns used in Apex Commons
 4) The Application Pattern  
 5) The Unit of Work Pattern     
-6) [The Service Layer](https://github.com/Coding-With-The-Force/Salesforce_Separation_Of_Concerns/wiki/The-Service-Layer)  
+6) <a href="https://github.com/Coding-With-The-Force/Salesforce_Separation_Of_Concerns/wiki/06)-The-Service-Layer" target="_blank">The Service Layer</a>  
 7) Implementing the Service Layer with Apex Commons  
 8) The Domain Layer  
 9) Implementing the Domain Layer with Apex Commons  
