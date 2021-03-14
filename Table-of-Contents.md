@@ -6,7 +6,7 @@ This wiki hopes to simplify the concept of Separation of Concerns in Salesforce 
 
 Table of Contents:
 
-1) Introduction to the Separation of Concerns Design Principle  
+1) [Introduction to the Separation of Concerns Design Principle](https://github.com/Coding-With-The-Force/Salesforce_Separation_Of_Concerns/wiki/Introduction-to-the-Separation-of-Concerns-Design-Principle)  
 2) Introduction to Apex Commons  
 3) Introduction to Design Patterns used in Apex Commons
 4) The Application Pattern  
