@@ -9,7 +9,7 @@ Table of Contents:
 1) <a href="https://github.com/Coding-With-The-Force/Salesforce_Separation_Of_Concerns/wiki/01)-Introduction-to-the-Separation-of-Concerns-Design-Principle" target="_blank">Introduction to the Separation of Concerns Design Principle</a>   
 2) <a href="https://github.com/Coding-With-The-Force/Salesforce_Separation_Of_Concerns/wiki/02)-Introduction-to-Apex-Commons" target="_blank">Introduction to Apex Commons</a> 
 3) Introduction to Design Patterns used in Apex Commons
-4) The Application Pattern  
+4) The Application Factory Pattern  
 5) <a href="https://github.com/Coding-With-The-Force/Salesforce_Separation_Of_Concerns/wiki/05)-The-Unit-of-Work-Pattern " target="_blank">The Unit of Work Pattern</a>   
 6) <a href="https://github.com/Coding-With-The-Force/Salesforce_Separation_Of_Concerns/wiki/06)-The-Service-Layer" target="_blank">The Service Layer</a>  
 7) Implementing the Service Layer with Apex Commons  
