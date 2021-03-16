@@ -23,7 +23,7 @@ DocumentGenerationApp_Service
 ```
 _**Method Names -**_ The public method names should be the names of the business operations they represent. The method names should reflect what the end users of your system would refer to the business operation as. Service layer methods should also ideally always be static.
 
-**_Method Parameter Types and Naming -_** The method parameters in public methods for the service layer should typically only accept collections (Map, Set, List) as the majority of service layer methods should be bulkified (there are some scenarios however that warrant non-collection types). The parameters should be named something that reflects the data they represent.
+**_Method Parameter Types and Naming -_** The method parameters in public methods for the service layer should typically only accept collections (Map, Set, List) as the majority of service layer methods should be bulkified (there are some scenarios however that warrant non-collection types). The parameters should be named something that reflects the data they represent. 
 
 _Service Class Method Names and Parameter Examples:_
 
@@ -59,5 +59,61 @@ public with sharing class Account_Service{
 
 ***
 
-_**Implementing the Service Layer Using Apex Commons**_
+### Service Layer Code Best Practices
 
+**_Keeping the code as flexible as possible_**
+
+You should make sure that the code in the service layer does not expect the data passed to it to be in any particular format. For instance, if the service layer code is expecting a List of Accounts that has a certain set of fields filled out, your service method has just become very fragile. What if the service needs an additional field on that list of accounts to be filled out in the future to do its job? Then you have to refactor all the places building lists of data to send to that service layer method.  
+
+Instead you could pass in a set of Account Ids, have the service method query for all the fields it actually requires itself, and then return the appropriate data. This will make your service layer methods much more flexible.
+
+
+**_Transaction Management_**
+
+Your service layer method should handle transaction management (either with the unit of work pattern or otherwise) by making sure to leverage Database.setSavePoint() and using try catch blocks to rollback when the execution fails. 
+
+_Transaction management example_
+```
+public static void calculateOpportunityProfits(Set<Id> accountIdsToCalculate){
+        List<Account> accountsToCalculate = [SELECT Id FROM Account WHERE Id IN : accountIdsToCalculate];
+        System.Savepoint savePoint = Database.setSavePoint();
+        try{
+            database.insert(accountsToCalculate);
+        }
+        catch(Exception e){
+            Database.rollback(savePoint);
+            throw e;
+        }
+}
+```
+
+
+**_Compound Services_**
+
+Sometimes code needs to call more than one method in the service layer of your code. In this case instead of calling both service layer methods from your calling code like in the below example, you would ideally want to create a compound service method in your service layer.
+
+_Example calling both methods (not ideal)_
+```
+try{
+    Account_Service.calculateOpportunityProfits(accountIds);
+    Account_Service.calculateProjectedOpportunityProfits(accountIds);
+}
+catch(Exception e){
+    throw e;
+}
+
+```
+The reason the above code is detrimental is that you would either have one of two side effects. The transaction management would only be separately by each method and one could fail and the other could complete successfully, despite the fact we don't actually want that to happen. Alternatively you could handle transaction management in the class calling the service layer, which isn't ideal either.  
+
+Instead we should create a new method in the service layer that combines those methods and handles the transaction management in a cleaner manner.
+
+_Example calling the compound method_
+
+```
+try{
+    Account_Service.calculateRealAndProjectedOpportunityProfits(accountIds);
+}
+catch(Exception e){
+    throw e;
+}
+```
