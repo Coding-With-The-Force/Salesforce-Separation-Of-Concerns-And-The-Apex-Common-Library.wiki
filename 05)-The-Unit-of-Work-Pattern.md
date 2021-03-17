@@ -17,6 +17,35 @@ The UOW pattern also ensures we don't have data inconsistencies in our Salesforc
 
 
 ***
+# How to Register a Callback method for an Apex Commons UOW
+
+The following code example shows you how to setup a callback method for your units of work, should you need them.
+
+```
+public inherited sharing class HelpDeskAppPostCommitLogic implements fflib_SObjectUnitOfWork.IDoWork{
+    List<Task> taskList;
+    
+    public HelpDeskAppPostCommitLogic(List<Task> taskList){
+        this.taskList = taskList; 
+    }
+    
+    public void doWork(){
+        //write callback code here
+    }
+}
+```
+
+The code below shows you how to actually make sure your unit of work calls your callback method.
+
+```
+fflib_ISObjectUnitOfWork uow = Helpdesk_Application.helpDeskUOW.newInstance();
+//code to create some tasks
+uow.registerNew(newTasks);
+uow.registerWork(new HelpDeskAppPostCommitLogic(newTasks));
+uow.commitWork();    
+```
+***
+
 # Apex Commons Unit of Work Limitations
 
 1) Records within the same object that have lookups to each other are currently not supported. For example, if the Account object has a Lookup to itself, that relationship cannot be registered.
