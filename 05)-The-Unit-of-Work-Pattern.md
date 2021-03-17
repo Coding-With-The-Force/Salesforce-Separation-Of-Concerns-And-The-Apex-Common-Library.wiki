@@ -7,3 +7,22 @@ A Unit of Work, "Maintains a list of objects affected by a business transaction 
 The goal of the unit of work pattern is to simplify DML in your code and only commit changes to the database/objects when it's truly time to commit. Considering the many limits around DML in Salesforce, it's important to employ this pattern in your org in some way. It's also important to note that this, "maintains a list of objects affected by a business transaction", which indicates that the UOW pattern should be prevalent in your service layer (The service layer houses business logic). 
 
 The UOW pattern also ensures we don't have data inconsistencies in our Salesforce instance. It does this by only committing work when all the DML operations complete successfully. It rolls back our transactions when any DML fails in our unit of work.
+
+
+***
+# Apex Commons Unit of Work method Cheat Sheet
+
+1) registerNew() - Registers a single record or list of records as new records that need to be created
+2) ...   
+
+
+***
+# Apex Commons Unit of Work Limitations
+
+1) Records within the same object that have lookups to each other are currently not supported. For example, if the Account object has a Lookup to itself, that relationship cannot be registered.
+
+2) You cannot do an all or none false database transaction.
+```
+Database.insert(acctList, false);
+```  
+3) To send emails with the Apex Commons UOW you must utilize the special registerEmail method.
