@@ -13,9 +13,8 @@ Table of Contents:
 5) <a href="https://github.com/Coding-With-The-Force/Salesforce_Separation_Of_Concerns/wiki/05)-The-Unit-of-Work-Pattern " target="_blank">The Unit of Work Pattern</a>   
 6) <a href="https://github.com/Coding-With-The-Force/Salesforce_Separation_Of_Concerns/wiki/06)-The-Service-Layer" target="_blank">The Service Layer</a>  
 7) Implementing the Service Layer with Apex Commons  
-8) <a href="https://github.com/Coding-With-The-Force/Salesforce_Separation_Of_Concerns/wiki/08)-The-Domain-Layer " target="_blank">The Domain Layer</a>  
-
-9) Implementing the Domain Layer with Apex Commons  
+8) <a href="https://github.com/Coding-With-The-Force/Salesforce_Separation_Of_Concerns/wiki/08)-The-Domain-Layer" target="_blank">The Domain Layer</a>  
+9) <a href="https://github.com/Coding-With-The-Force/Salesforce_Separation_Of_Concerns/wiki/09)-Implementing-The-Domain-Layer-with-Apex-Commons" target="_blank">Implementing the Domain Layer with Apex Commons</a>  
 10) The Selector Layer  
 11) Implementing the Selector Layer with Apex Commons  
 12) Unit Test Mocks with Separation of Concerns  
