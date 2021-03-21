@@ -1,4 +1,4 @@
-This wiki hopes to simplify the concept of Separation of Concerns in Salesforce and leveraging the Apex Commons Library to implement it.
+This wiki hopes to simplify the concept of [Separation of Concerns](https://en.wikipedia.org/wiki/Separation_of_concerns#:~:text=In%20computer%20science%2C%20separation%20of,code%20of%20a%20computer%20program.) in Salesforce and leveraging the [Apex Common Library](https://github.com/apex-enterprise-patterns/fflib-apex-common) to implement it.
 
 
 ***
