@@ -30,5 +30,9 @@ public inherited sharing class Cases extends fflib_SObjectDomain{
 
 1)  **onApplyDefaults() -** This method is called in the handleBeforeInsert method and exists so that you can apply default logic that is applicable to all new records that are created in the system.  
 2)  **onValidate() -** This method is called in the handleAfterInsert method and exists so that you can apply validation logic to your inserted records before commiting them to the database.  
-3)  **onValidate(Map<Id, SObject> existingRecords) -** This method is called in the handleAfterUpdate method and exists so that you can apply validation logic to your updated records before commiting them to the database.
+3)  **onValidate(Map<Id, SObject> existingRecords) -** This method is called in the handleAfterUpdate method and exists so that you can apply validation logic to your updated records before commiting them to the database.  
+4)  **onBeforeInsert() -** This method is called in the handleBeforeInsert method and exists so that you can override it to place logic that should occur during a before insert action in a trigger.  
+5)  **onBeforeUpdate(Map<Id, SObject>) -** This method is called in the handleBeforeUpdate method and exists so that you can override it to place logic that should occur during a before update action in a trigger.  
+6)  **onBeforeDelete() -** This method is called in the handleBeforeDelete method and exists so that you can override it to place logic that should occur during a before delete action in a trigger.  
+7)  ****
 
