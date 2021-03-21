@@ -12,7 +12,7 @@ Table of Contents:
 4) The Application Factory Pattern  
 5) <a href="https://github.com/Coding-With-The-Force/Salesforce_Separation_Of_Concerns/wiki/05)-The-Unit-of-Work-Pattern " target="_blank">The Unit of Work Pattern</a>   
 6) <a href="https://github.com/Coding-With-The-Force/Salesforce_Separation_Of_Concerns/wiki/06)-The-Service-Layer" target="_blank">The Service Layer</a>  
-7) Implementing the Service Layer with the Apex Common Library 
+7) <a href="https://github.com/Coding-With-The-Force/Salesforce_Separation_Of_Concerns/wiki/07)-Implementing-the-Service-Layer-with-the-Apex-Common-Library" target="_blank">Implementing the Service Layer with the Apex Common Library </a> 
 8) <a href="https://github.com/Coding-With-The-Force/Salesforce_Separation_Of_Concerns/wiki/08)-The-Domain-Layer" target="_blank">The Domain Layer</a>  
 9) <a href="https://github.com/Coding-With-The-Force/Salesforce_Separation_Of_Concerns/wiki/09)-Implementing-The-Domain-Layer-with-Apex-Commons" target="_blank">Implementing the Domain Layer with the Apex Common Library</a>  
 10) The Selector Layer  
