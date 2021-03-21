@@ -28,9 +28,12 @@ You should only ever call to the domain layer code from service class methods or
 
 **_Method Names -_** Method names for database transaction should use the onTransactionName naming convention (Example: `onAfterInsert`). If the method is not related to a database transaction it should descriptive to indicate what domain logic is being executed within it (Example: `determineCaseStatus`).  
 
-**_Parameter Names and Types -_** You do not typically need to pass anything into your domain layer methods. They should primarily operate on the list of records passed in the constructor in the majority of situations. This will be further explained in the sections below.  
-
+**_Parameter Names and Types -_** You do not typically need to pass anything into your domain layer methods. They should primarily operate on the list of records passed in the constructor in the majority of situations. However some behavior based (non-trigger invoked) methods may need other domain objects and/or units of work passed to them. This will be further explained in the sections below.  
 
 ***
 
+### Domain Layer Best Practices
 
+**_Trasnaction Management_**  
+
+In the event you are actually performing DML operations in your Domain class, you should either create a <a href="https://github.com/Coding-With-The-Force/Salesforce_Separation_Of_Concerns/wiki/05)-The-Unit-of-Work-Pattern " target="_blank">Unit of Work</a>  or have one passed into the method doing the DML to appropriately manage your transaction. In the event you are not wanting to leverage the unit of work pattern you should make sure to at the very least set your `System.Savepoint savePoint = Database.setSavePoint();` prior to doing your DML statement and use a try catch block to rollback if the DML fails.  
