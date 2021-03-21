@@ -15,7 +15,7 @@ public inherited sharing class Cases extends fflib_SObjectDomain{
     }
 
     //The name of this inner class must always be Constructor to work appropriately. This acts as a way to use the concept of reflection when initializing
-    //this class, despite the fact apex still does not support it. 
+    //this class, despite the fact apex still does not support it.
     public class Constructor implements fflib_SObjectDomain.IConstructable {
         public fflib_SObjectDomain construct(List<SObject> sObjectList) {
             return new Cases(sObjectList);
@@ -23,16 +23,21 @@ public inherited sharing class Cases extends fflib_SObjectDomain{
     }
 }
 ```
+To understand why the Constructor inner class is necessary in these classes check out the triggerHandler method in the fflib_SObjectDomain class here: [fflib_SObjectDomain triggerHandler method](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L421)
 
 ***
 
 # The fflib_SObject Domain Class methods Cheat Sheet
 
-1)  **onApplyDefaults() -** This method is called in the handleBeforeInsert method and exists so that you can apply default logic that is applicable to all new records that are created in the system.  
-2)  **onValidate() -** This method is called in the handleAfterInsert method and exists so that you can apply validation logic to your inserted records before commiting them to the database.  
-3)  **onValidate(Map<Id, SObject> existingRecords) -** This method is called in the handleAfterUpdate method and exists so that you can apply validation logic to your updated records before commiting them to the database.  
-4)  **onBeforeInsert() -** This method is called in the handleBeforeInsert method and exists so that you can override it to place logic that should occur during a before insert action in a trigger.  
-5)  **onBeforeUpdate(Map<Id, SObject>) -** This method is called in the handleBeforeUpdate method and exists so that you can override it to place logic that should occur during a before update action in a trigger.  
-6)  **onBeforeDelete() -** This method is called in the handleBeforeDelete method and exists so that you can override it to place logic that should occur during a before delete action in a trigger.  
-7)  ****
-
+1)  **[onApplyDefaults()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L150) -** This method is called in the handleBeforeInsert method and exists so that you can apply default logic that is applicable to all new records that are created in the system.  
+2)  **[onValidate()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L155) -** This method is called in the handleAfterInsert method and exists so that you can apply validation logic to your inserted records before commiting them to the database.  
+3)  **[onValidate(Map<Id, SObject> existingRecords)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L160) -** This method is called in the handleAfterUpdate method and exists so that you can apply validation logic to your updated records before commiting them to the database.  
+4)  **[onBeforeInsert()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L165) -** This method is called in the handleBeforeInsert method and exists so that you can override it to place logic that should occur during a before insert action in a trigger.  
+5)  **[onBeforeUpdate(Map<Id, SObject>)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L170) -** This method is called in the handleBeforeUpdate method and exists so that you can override it to place logic that should occur during a before update action in a trigger.  
+6)  **[onBeforeDelete()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L175) -** This method is called in the handleBeforeDelete method and exists so that you can override it to place logic that should occur during a before delete action in a trigger.  
+7)  **[onAfterInsert()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#180) -** This method is called in the handleAfterInsert method and exists so that you can override it to place logic that should occur during an after insert action in a trigger.  
+8)  **[onAfterUpdate(Map<Id, SObject)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L185) -** This method is called in the handleAfterUpdate method and exists so that you can override it to place logic that should occur during an after update action in a trigger.
+9)  **[onAfterDelete()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L190) -** This method is called in the handleAfterDelete method and exists so that you can override it to place logic that should occur during an after delete action in a trigger.  
+10)  **[onAfterUndelete()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L195) -** This method is called in the handleAfterUndelete method and exists so that you can override it to place logic that should occur during an after undelete action in a trigger.   
+11)  **[handleBeforeInsert()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L200) -** This method is called in the triggerHandler method when a beforeInsert is happening in the trigger. By default it calls the onApplyDefaults method and the onBeforeInsert method but it can be overridden and implemented in a different way if desired.     
+12)  **[handleBeforeUpdate(Map<Id, SObject>)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L209) -** This method is called in the triggerHandler method when a beforeUpdate is happening in the trigger. By default it calls the onBeforeUpdate method but it can be overridden and implemented in a different way if desired. 
