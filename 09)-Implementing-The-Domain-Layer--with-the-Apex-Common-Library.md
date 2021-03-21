@@ -2,6 +2,8 @@
 
 ### The template for every Domain Class you create
 
+Every Domain layer class you create for an object should at minimum have the following logic in it for it to work as expected.
+
 ```
 //All domain classes should utilize inherited sharing so that the caller determines whether it should operate in system context or not. The should
 //also extend the fflib_SObjectDomain class
