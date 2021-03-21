@@ -12,13 +12,13 @@ The UOW pattern also ensures we don't have data inconsistencies in our Salesforc
 ***
 # Apex Commons Unit of Work method Cheat Sheet
 
-1) registerNew() - Registers a single record or list of records as new records that need to be created
-2) registerRelationship(SObject, SObjectField, SObject) - Registers a relationship between one record and another
-3) registerDirty() - Registers a single record or list of records to update
-4) registerDeleted() - Registers a single record or list of records to be deleted
-5) registerEmail(EmailMessage) - Registers an email message to be sent
-6) registerWork(IDoWork) - Registers a callback method to be called after your work has been committed to the database.
-7) commitWork() - Commits your unit of work (records registered) to the database. This should always be called last.   
+1) **registerNew() -** Registers a single record or list of records as new records that need to be created
+2) **registerRelationship(SObject, SObjectField, SObject) -** Registers a relationship between one record and another
+3) **registerDirty() -** Registers a single record or list of records to update
+4) **registerDeleted() -** Registers a single record or list of records to be deleted
+5) **registerEmail(EmailMessage) -** Registers an email message to be sent
+6) **registerWork(IDoWork) -** Registers a callback method to be called after your work has been committed to the database.
+7) **commitWork() -** Commits your unit of work (records registered) to the database. This should always be called last.   
 
 There are many other useful methods in the [fflib_SObjectUnitOfWork](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectUnitOfWork.cls) class, but the above methods are the major ones you'll leverage most frequently.
 
