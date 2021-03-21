@@ -38,4 +38,9 @@ You should only ever call to the domain layer code from service class methods or
 
 In the event you are actually performing DML operations in your Domain class, you should either create a <a href="https://github.com/Coding-With-The-Force/Salesforce_Separation_Of_Concerns/wiki/05)-The-Unit-of-Work-Pattern " target="_blank">Unit of Work</a>  or have one passed into the method doing the DML to appropriately manage your transaction. In the event you are not wanting to leverage the unit of work pattern you should make sure to at the very least set your `System.Savepoint savePoint = Database.setSavePoint();` prior to doing your DML statement and use a try catch block to rollback if the DML fails.  
 
-   
+
+***
+
+### Implementing the Domain Layer
+
+To find out how to implement the Domain Layer using Apex Commons, continue reading here: <a href="https://github.com/Coding-With-The-Force/Salesforce_Separation_Of_Concerns/wiki/09)-Implementing-The-Domain-Layer-with-Apex-Commons" target="_blank">Implementing the Domain Layer with the Apex Common Library</a>     
