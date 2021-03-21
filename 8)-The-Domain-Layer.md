@@ -22,7 +22,13 @@ You should only ever call to the domain layer code from service class methods or
 
 ### Domain Class Naming Conventions
 
-Domain classes should be named as the plural of whatever object you are creating a domain layer for. For instance if you were creating a domain layer class for the Case object, the class would be declared as follows: `public inherited sharing class Cases`
+**_Class Names -_** Domain classes should be named as the plural of whatever object you are creating a domain layer for. For instance if you were creating a domain layer class for the Case object, the class would be declared as follows: `public inherited sharing class Cases`. This indicates that the class should be bulkified and handles multiple records, not a single object record.
+
+**_Class Constructor -_** The constructor of these classes should always accept a list of records. This list of records will be leveraged by all of the methods within the domain class. This will be further explained below.
+
+**_Method Names -_** Method names for database transaction should use the onTransactionName naming convention (Example: `onAfterInsert`). If the method is not related to a database transaction it should descriptive to indicate what domain logic is being executed within it (Example: `determineCaseStatus`).  
+
+**_Parameter Names and Types -_** You do not typically need to pass anything into your domain layer methods. They should primarily operate on the list of records passed in the constructor in the majority of situations. This will be further explained in the sections below.  
 
 
 ***
