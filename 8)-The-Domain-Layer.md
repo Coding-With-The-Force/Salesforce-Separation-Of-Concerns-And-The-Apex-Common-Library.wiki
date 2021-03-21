@@ -10,5 +10,21 @@ However the logic represented in a trigger is an exception to this rule. Apex tr
 
 The Domain Layer will allow you on an object by object basis have an object oriented approach to centralize your logic. Basically, logic specific to a single object will be located in one place and only one place by using the domain layer. This ensures your logic specific to a single object isn't split into a ton of different places across your org.
 
+***
+
+
+### Where should you leverage the domain layer in your code?
+
+You should only ever call to the domain layer code from service class methods or from other domain class methods. Controller, Batch Classes, etc should never call out to the domain directly.
+
+***
+
+
+### Domain Class Naming Conventions
+
+Domain classes should be named as the plural of whatever object you are creating a domain layer for. For instance if you were creating a domain layer class for the Case object, the class would be declared as follows: `public inherited sharing class Cases`
+
+
+***
 
 
