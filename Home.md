@@ -7,7 +7,7 @@ This wiki hopes to simplify the concept of Separation of Concerns in Salesforce 
 Table of Contents:
 
 1) <a href="https://github.com/Coding-With-The-Force/Salesforce_Separation_Of_Concerns/wiki/01)-Introduction-to-the-Separation-of-Concerns-Design-Principle" target="_blank">Introduction to the Separation of Concerns Design Principle</a>   
-2) <a href="https://github.com/Coding-With-The-Force/Salesforce_Separation_Of_Concerns/wiki/02)-Introduction-to-Apex-Commons" target="_blank">Introduction to Apex Commons</a> 
+2) <a href="https://github.com/Coding-With-The-Force/Salesforce_Separation_Of_Concerns/wiki/02)-Introduction-to-the-Apex-Common-Library" target="_blank">Introduction to the Apex Common Library</a> 
 3) Introduction to Design Patterns used in Apex Commons
 4) The Application Factory Pattern  
 5) <a href="https://github.com/Coding-With-The-Force/Salesforce_Separation_Of_Concerns/wiki/05)-The-Unit-of-Work-Pattern " target="_blank">The Unit of Work Pattern</a>   
