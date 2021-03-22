@@ -101,15 +101,7 @@ Configuration.disableTriggerCRUDSecurity();
 
 Inside the fflib_SObjectDomain class is an inner class called [TriggerEvent](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L497) that allows you to turn on and off the various trigger events at will. By default all trigger events are turned on.
 
-The following is a list of trigger event methods a what they do:
-
-1) **[TriggerEvent.enableBeforeInsert()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L514) -** This method enables the before insert portion of the trigger to be run.  
-
-2) **[TriggerEvent.enableBeforeUpdate()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L515) -** This method enables the before update portion of the trigger to be run.
-
-...
-
-Example Code for shutting down a portion of a domain trigger
+**_Example Code for shutting down and re-enabling a portion of a domain trigger_**
 ```
 //Disables to before insert portion of the trigger
 DomainClassName.getTriggerEvent(DomainClassName.class).disableBeforeInsert();
@@ -118,6 +110,37 @@ DomainClassName.getTriggerEvent(DomainClassName.class).disableBeforeInsert();
 DomainClassName.getTriggerEvent(DomainClassName.class).enableBeforeInsert();
 ```
 
+The following is a list of trigger event methods a what they do:
+
+1) **[TriggerEvent.enableBeforeInsert()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L514) -** This method enables the before insert portion of the trigger.  
+
+2) **[TriggerEvent.enableBeforeUpdate()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L515) -** This method enables the before update portion of the trigger.
+
+3) **[TriggerEvent.enableBeforeDelete()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L516) -** This method enables the before delete portion of the trigger.
+
+4) **[TriggerEvent.disableBeforeInsert()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L518) -** This method disables the before insert portion of the trigger.
+
+5) **[TriggerEvent.disableBeforeUpdate()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L519) -** This method disables the before update portion of the trigger.
+
+6) **[TriggerEvent.disableBeforeDelete()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L520) -** This method disables the before delete portion of the trigger.
+
+7) **[TriggerEvent.enableAfterInsert()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L523) -** This method enables the after insert portion of the trigger.  
+
+8) **[TriggerEvent.enableAfterUpdate()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L524) -** This method enables the after update portion of the trigger.
+
+9) **[TriggerEvent.enableAfterDelete()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L525) -** This method enables the after delete portion of the trigger.
+
+10) **[TriggerEvent.enableAfterUndelete()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L526) -** This method enables the after undelete portion of the trigger.
+
+11) **[TriggerEvent.disableAfterInsert()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L529) -** This method disables the after insert portion of the trigger.
+
+12) **[TriggerEvent.disableAfterUpdate()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L530) -** This method disables the after update portion of the trigger.
+
+13) **[TriggerEvent.disableAfterDelete()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L531) -** This method disables the after delete portion of the trigger.
+
+14) **[TriggerEvent.disableAfterUndelete()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L532) -** This method disables the after undelete portion of the trigger.
+
+... more methods
 ***
 
 ### Example Implementation of a Domain Class
