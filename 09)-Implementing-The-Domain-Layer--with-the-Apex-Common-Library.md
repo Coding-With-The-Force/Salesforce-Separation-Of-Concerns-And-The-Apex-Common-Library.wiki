@@ -28,6 +28,21 @@ public inherited sharing class Cases extends fflib_SObjectDomain{
 To understand why the Constructor inner class is necessary in these classes check out the triggerHandler method in the fflib_SObjectDomain class here: [fflib_SObjectDomain triggerHandler method](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L421)
 
 ***
+### Trigger Implementations using the Apex Common Library's Domain Layer
+
+If you didn't know already, triggers should ideally have no logic in them... ever. Thankfully this concept has also been built into the Apex Common Library. To call the Domain Layer class you have built for your object in your trigger, just do the following:
+
+```
+//Note that I like to use the _Trigger in my trigger names, this is just personal preference as it makes it easier to discern it's a trigger
+trigger NameOfDomainLayerClass_Trigger on YourObject (before insert, before update, after insert, after update)
+{
+    //This trigger handler method eventually calls the Construct inner class of your Domain class to construct a version of your class
+    //and implement the logic in it
+    fflib_SObjectDomain.triggerHandler(NameOfDomainLayerClass.class);
+}
+```
+
+***
 
 ### The fflib_SObject Domain Class methods Cheat Sheet
 
