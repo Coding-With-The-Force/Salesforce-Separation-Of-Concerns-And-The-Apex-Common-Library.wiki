@@ -67,7 +67,7 @@ While there are many other accessible methods in the [fflib_SObjectDomain class]
 17)  **[handleAfterUndelete()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L270) -** This method is called in the triggerHandler method when an afterUndelete is happening in the trigger. By default it calls the onUndelete method but it can be overridden and implemented in a different way if desired.
 
 ***
-### The Configuration Inner Class for fflib_SObjectDomain
+### The Configuration Inner Class for fflib_SObjectDomain (Setting trigger state and trigger security)
 
 Inside the fflib_SObjectDomain class you'll find an inner class called [Configuration](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L586). This inner class allows you to enable and disable Trigger State as well as enable and disable CRUD security in your trigger. By default trigger state is disabled and CRUD security is enabled.
 
@@ -97,5 +97,12 @@ Configuration.disableTriggerCRUDSecurity();
 ``` 
 
 ***
+### The Trigger Event Inner Class (Turning trigger events on and off)
+
+Inside the fflib_SObjectDomain class is an inner class called TriggerEvent that allows you to turn on and off the various trigger events at will.
+
+
+***
+
 ### Example Implementation of a Domain Class
 
