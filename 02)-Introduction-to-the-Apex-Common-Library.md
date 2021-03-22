@@ -24,3 +24,8 @@ Unfortunately it's not that simple. This library doesn't just automatically do t
 1) Inheritance -   
 2) Polymorphism -  
 3) Encapsulation -  
+
+### The Two Design Patterns
+
+1) The Factory Design Pattern -  
+2) The Unit of Work Design Pattern -  
