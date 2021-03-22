@@ -51,6 +51,35 @@ While there are many other accessible methods in the [fflib_SObjectDomain class]
 16)  **[handleAfterDelete()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L257) -** This method is called in the triggerHandler method when an afterDelete is happening in the trigger. By default it calls the onAfterDelete method but it can be overridden and implemented in a different way if desired.
 17)  **[handleAfterUndelete()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L270) -** This method is called in the triggerHandler method when an afterUndelete is happening in the trigger. By default it calls the onUndelete method but it can be overridden and implemented in a different way if desired.
 
+***
+### The Configuration Inner Class for fflib_SObjectDomain
+
+Inside the fflib_SObjectDomain class you'll find an inner class called [Configuration](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L586). This inner class allows you to enable and disable Trigger State as well as enable and disable CRUD security in your trigger. By default trigger state is disabled and CRUD security is enabled.
+
+**Trigger State**  
+
+The trigger state parameter allows you to choose to use the same instance of your Domain class between the before and after portion of the trigger. It needs to be used carefully as this could cause trigger recursion if not implemented properly.
+
+How to turn trigger state on and off using the Configuration inner class:  
+``` 
+//Turn on
+Configuration.enableTriggerState();
+//Turn off
+Configuration.disableTriggerState();
+```
+
+**Enforcing CRUD**
+
+The enforcing trigger CRUD (Create, Read, Update, Delete) ensures that a users has the appropriate object CRUD permissions before performing any actual DML actions. By default in the fflib_SObjectDomain class this is enforced. Ideally you should leave this as enforced unless you have a really excellent business reason to not enforce it.
+
+How to turn CRUD enforcement on and off using the Configuration inner class:
+
+```
+//Enable CRUD
+Configuration.enforceTriggerCRUDSecurity();
+//Disable CRUD
+Configuration.disableTriggerCRUDSecurity();
+``` 
 
 ***
 ### Example Implementation of a Domain Class
