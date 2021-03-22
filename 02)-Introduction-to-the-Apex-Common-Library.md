@@ -11,7 +11,7 @@ The library was originally created because implementing the [Separation of Conce
  
 ### Does The Apex Common Library Implement Separation of Concerns for me Automatically?
 
-Unfortunately it's not that simple. This library doesn't just automatically do this for you, no library could, but what it does is give you the tools to easily implement this design principle in your respective Salesforce Org or Managed Package. Though there are many more classes in the [Apex Common Library](https://github.com/apex-enterprise-patterns/fflib-apex-common/tree/master/sfdx-source/apex-common/main/classes), there are four major classes to familiarize yourself with to be able to implement this, three object oriented programming concepts and two major design patterns. Additionally it's beneficial if you understand the difference between a Unit Test and an Integration Test. We'll go over all of these things below.
+Unfortunately it's not that simple. This library doesn't just automatically do this for you, no library could, but what it does is give you the tools to easily implement this design principle in your respective Salesforce Org or Managed Package. Though there are many more classes in the [Apex Common Library](https://github.com/apex-enterprise-patterns/fflib-apex-common/tree/master/sfdx-source/apex-common/main/classes), there are four major classes to familiarize yourself with to be able to implement this, three object oriented programming concepts and three major design patterns. Additionally it's beneficial if you understand the difference between a Unit Test and an Integration Test. We'll go over all of these things below.
 
 ###  The four major classes
 1) **[fflib_Application.cls](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_Application.cls) -** This Application class acts as a way to easily implement the Factory pattern for building the different layers when running your respective applications within your org (or managed package). When I say "Application" for an org based implementation this could mean a lot of things, but think of it as a grouping of code that represents a specific section of your org. Maybe you have a service desk in your org, that service desk could be represented as an "Application". This class and the factory pattern are also what makes the Apex Mocks Library work, without implementing it, Apex Mocks will not work.  
@@ -30,4 +30,5 @@ Unfortunately it's not that simple. This library doesn't just automatically do t
 ### The Two Design Patterns
 
 1) The Factory Design Pattern -  
-2) The Unit of Work Design Pattern -  
+2) The Unit of Work Design Pattern - 
+3) The Template Method Design Pattern - [More Info](https://en.wikipedia.org/wiki/Template_method_pattern)  
