@@ -99,7 +99,7 @@ Configuration.disableTriggerCRUDSecurity();
 ***
 ### The Trigger Event Inner Class (Turning trigger events on and off)
 
-Inside the fflib_SObjectDomain class is an inner class called [TriggerEvent](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L497)that allows you to turn on and off the various trigger events at will.
+Inside the fflib_SObjectDomain class is an inner class called [TriggerEvent](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L497) that allows you to turn on and off the various trigger events at will.
 
 
 ***
