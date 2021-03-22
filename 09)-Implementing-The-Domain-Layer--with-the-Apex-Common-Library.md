@@ -109,6 +109,15 @@ The following is a list of trigger event methods a what they do:
 
 ...
 
+Example Code for shutting down a portion of a domain trigger
+```
+//Disables to before insert portion of the trigger
+DomainClassName.getTriggerEvent(DomainClassName.class).disableBeforeInsert();
+//Code to execute
+//Enables the before insert portion of the trigger
+DomainClassName.getTriggerEvent(DomainClassName.class).enableBeforeInsert();
+```
+
 ***
 
 ### Example Implementation of a Domain Class
