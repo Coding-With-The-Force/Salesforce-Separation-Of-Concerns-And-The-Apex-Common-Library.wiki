@@ -23,7 +23,9 @@ Unfortunately it's not that simple. This library doesn't just automatically do t
 
 1) Inheritance -   
 2) Polymorphism -  
-3) Encapsulation -  
+3) Encapsulation - 
+
+[More information on the difference between Inheritance and Polymorphism](https://www.geeksforgeeks.org/difference-between-inheritance-and-polymorphism/) 
 
 ### The Two Design Patterns
 
