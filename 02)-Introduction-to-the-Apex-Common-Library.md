@@ -28,7 +28,7 @@ Unfortunately it's not that simple. This library doesn't just automatically do t
 
 [More information on the difference between Inheritance and Polymorphism](https://www.geeksforgeeks.org/difference-between-inheritance-and-polymorphism/) 
 
-### The Two Design Patterns
+### The Four Design Patterns
 
 1) The Factory Design Pattern - Application Class 
 2) The Unit of Work Design Pattern - UOW Class
