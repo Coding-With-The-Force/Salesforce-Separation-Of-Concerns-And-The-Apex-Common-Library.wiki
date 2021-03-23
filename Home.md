@@ -8,14 +8,18 @@ Table of Contents:
 
 1) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/01)-Introduction-to-the-Separation-of-Concerns-Design-Principle" target="_blank">Introduction to the Separation of Concerns Design Principle</a>   
 2) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/02)-Introduction-to-the-Apex-Common-Library" target="_blank">Introduction to the Apex Common Library</a> 
-3) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/03)-Introduction-to-Design-Patterns-used-in-the-Apex-Common-Library" target="_blank">Introduction to Design Patterns used in the Apex Common Library</a>
-4) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/04)-The-Factory-Pattern  " target="_blank">The Application Factory Pattern</a>
-5) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/05)-The-Unit-of-Work-Pattern " target="_blank">The Unit of Work Pattern</a>   
-6) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/06)-The-Service-Layer" target="_blank">The Service Layer</a>  
-7) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/07)-Implementing-the-Service-Layer-with-the-Apex-Common-Library" target="_blank">Implementing the Service Layer with the Apex Common Library </a> 
-8) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/08)-The-Domain-Layer" target="_blank">The Domain Layer</a>  
-9) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/09)-Implementing-The-Domain-Layer-with-Apex-Commons" target="_blank">Implementing the Domain Layer with the Apex Common Library</a>  
-10) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/10)-The-Selector-Layer " target="_blank">The Selector Layer</a> 
-11) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/11)-Implementing-the-Service-Layer-with-the-Apex-Common-Library" target="_blank">Implementing the Selector Layer with the Apex Common Library </a> 
-12) Unit Test Mocks with Separation of Concerns  
-13) Implementing Mock Unit Testing with Apex Mocks  
+3) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/03)-The-Factory-Pattern" target="_blank">The Factory Pattern</a>
+4) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/04)-The-fflib_Application-Class" target="_blank">The fflib_Application Class</a>
+5) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/05)-The-Unit-of-Work-Pattern " target="_blank">The Unit of Work Pattern</a>
+6) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/06)-The-fflib_SObjectUnitOfWork-Class" target="_blank">The fflib_SObjectUnitOfWork Class</a>    
+7) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/07)-The-Service-Layer" target="_blank">The Service Layer</a>  
+8) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/08)-Implementing-the-Service-Layer-with-the-Apex-Common-Library" target="_blank">Implementing the Service Layer with the Apex Common Library </a>
+9) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/09)-The-Template-Method-Pattern" target="_blank">The Template Method Pattern</a>  
+10) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/10)-The-Domain-Layer" target="_blank">The Domain Layer</a>  
+11) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/11)-Implementing-The-Domain-Layer-with-Apex-Commons" target="_blank">Implementing the Domain Layer with the Apex Common Library</a> 
+12) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/12)-The-Builder-Pattern" target="_blank">The Builder Pattern</a>  
+13) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/13)-The-Selector-Layer " target="_blank">The Selector Layer</a> 
+14) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/14)-Implementing-the-Service-Layer-with-the-Apex-Common-Library" target="_blank">Implementing the Selector Layer with the Apex Common Library </a>
+15) The Difference Between Unit Tests and Integration Tests
+16) Unit Test Mocks with Separation of Concerns  
+17) Implementing Mock Unit Testing with Apex Mocks  
