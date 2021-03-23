@@ -140,7 +140,19 @@ The following is a list of trigger event methods a what they do:
 
 14) **[TriggerEvent.disableAfterUndelete()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L532) -** This method disables the after undelete portion of the trigger.
 
-... more methods
+14) **[TriggerEvent.enableAll()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L534) -** This method enables all portions of the trigger.
+
+14) **[TriggerEvent.disableAll()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L539) -** This method disables all portions of the trigger.
+
+14) **[TriggerEvent.enableAllBefore()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L544) -** This method enables all before portions of the trigger.
+
+14) **[TriggerEvent.disableAllBefore()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L549) -** This method disables all before portions of the trigger.
+
+14) **[TriggerEvent.enableAllAfter()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L554) -** This method enables all after portions of the trigger.
+
+14) **[TriggerEvent.disableAllAfter()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L559) -** This method disables all after portions of the trigger.
+
+
 ***
 
 ### Example Implementation of a Domain Class
