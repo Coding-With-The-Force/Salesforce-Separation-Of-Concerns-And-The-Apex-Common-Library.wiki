@@ -11,7 +11,7 @@ The library was originally created because implementing the [Separation of Conce
  
 ### Does The Apex Common Library Implement Separation of Concerns for me Automatically?
 
-Unfortunately it's not that simple. This library doesn't just automatically do this for you, no library could, but what it does is give you the tools to easily implement this design principle in your respective Salesforce Org or Managed Package. Though there are many more classes in the [Apex Common Library](https://github.com/apex-enterprise-patterns/fflib-apex-common/tree/master/sfdx-source/apex-common/main/classes), there are four major classes to familiarize yourself with to be able to implement this, three object oriented programming concepts and three major design patterns. Additionally it's beneficial if you understand the difference between a Unit Test and an Integration Test. We'll go over all of these things below.
+Unfortunately it's not that simple. This library doesn't just automatically do this for you, no library could, but what it does is give you the tools to easily implement this design principle in your respective Salesforce Org or Managed Package. Though there are many more classes in the [Apex Common Library](https://github.com/apex-enterprise-patterns/fflib-apex-common/tree/master/sfdx-source/apex-common/main/classes), there are four major classes to familiarize yourself with to be able to implement this, four object oriented programming concepts and three major design patterns. Additionally it's beneficial if you understand the difference between a Unit Test and an Integration Test. We'll go over all of these things below.
 
 ###  The four major classes
 1) **[fflib_Application.cls](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_Application.cls) -** This Application class acts as a way to easily implement the Factory pattern for building the different layers when running your respective applications within your org (or managed package). When I say "Application" for an org based implementation this could mean a lot of things, but think of it as a grouping of code that represents a specific section of your org. Maybe you have a service desk in your org, that service desk could be represented as an "Application". This class and the factory pattern are also what makes the Apex Mocks Library work, without implementing it, Apex Mocks will not work.  
@@ -19,16 +19,18 @@ Unfortunately it's not that simple. This library doesn't just automatically do t
 3) **[fflib_SObjectSelector.cls](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectSelector.cls) -** This houses the base class that all Selector classes you create will extend. The many methods within this class will serve to make your life a ton easier when implementing a selector classes for your various objects in your org. You can check out my <a href="https://github.com/Coding-With-The-Force/Salesforce_Separation_Of_Concerns/wiki/11)-Implementing-the-Service-Layer-with-the-Apex-Common-Library" target="_blank">Apex Common Selector Layer Implementation Guide</a>  
 4) **[fflib_SObjectUnitOfWork.cls](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectUnitOfWork.cls) -** This houses the logic to implement the [Unit of Work design pattern](https://www.codeproject.com/Articles/581487/Unit-of-Work-Design-Pattern) in your code. There a ton of useful methods within it that will make your life developing on the platform quite a bit simpler. For more information on the fflib_SObjectUnitOfWork class and the concept itself, please refer to my <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/05)-The-Unit-of-Work-Pattern " target="_blank">guide on how to use the Unit of Work Pattern in Salesforce</a>.
 
-### The Three Object Oriented Programming Concepts
+### The Four Object Oriented Programming Concepts
 
 1) Inheritance -   
 2) Polymorphism -  
 3) Encapsulation - 
+4) Interfaces - 
 
 [More information on the difference between Inheritance and Polymorphism](https://www.geeksforgeeks.org/difference-between-inheritance-and-polymorphism/) 
 
 ### The Two Design Patterns
 
-1) The Factory Design Pattern -  
-2) The Unit of Work Design Pattern - 
-3) The Template Method Design Pattern - [More Info](https://en.wikipedia.org/wiki/Template_method_pattern)  
+1) The Factory Design Pattern - Application Class 
+2) The Unit of Work Design Pattern - UOW Class
+3) The Template Method Design Pattern - Domain Class [More Info](https://en.wikipedia.org/wiki/Template_method_pattern)
+4) The Builder Pattern - Selector Layer  
