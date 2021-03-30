@@ -1,6 +1,6 @@
 # The fflib_SObjectUnitOfWork Class
 
-### What is the fflib_Application class?
+### What is the fflib_SObjectUnitOfWork class?
 
 
 ***
@@ -9,4 +9,4 @@
 
 ***
 
-### fflib_Application class method cheat sheet
+### fflib_SObjectUnitOfWork class method cheat sheet
