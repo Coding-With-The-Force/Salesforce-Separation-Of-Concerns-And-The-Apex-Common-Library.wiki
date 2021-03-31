@@ -6,4 +6,35 @@ The Selector Layer is Salesforce is based off [Martin Fowler's Data Mapper Layer
 
 In most tech stacks when you want to represent records in a database table you create classes in your code base to represent them to hold them in memory and prep them for transit to the actual database. These are what Martin references as "objects" in the above quote. Salesforce already creates these classes for you in the background to represent your Custom and Standard Objects. It's why you can just inherently write `Case cs = new Case();` in Apex and it creates a brand new Case record for you.  
 
-Since Salesforce already does that work for you, the Data Mapper Layer, just turns into the Selector Layer and within the Selector Layer we are basically just concerned with housing and performing queries for our respective objects. You will ideally call upon the Selector Layer every single time you need to make a query in Apex.
+Since Salesforce already does that work for you, the Data Mapper Layer, just turns into the Selector Layer and within the Selector Layer we are basically just concerned with housing and performing queries for our respective objects. You will ideally call upon the Selector Layer every single time you need to make a query in Apex. The largest goal with this layer is to avoid having repetitive queries everywhere within the system.
+
+### Selector Layer Naming Conventions
+
+**_Class Names_** - Your classes should ideally follow the naming conventions of the domain layer just with Selector appended to the end of them, unless you have common cross object queries then it's a bit different.
+
+
+### Selector Layer Security
+
+The Selector Layer classes should all ideally inherit their sharing from the classes calling them. So they should typically be declared as follows:
+
+```
+public inherited sharing class Account_Selector
+```
+
+If there are queries for your object that you absolutely must have run in system context (without sharing) you would want to elevate those permissions through the use of a private inner class like so:
+
+```
+public inherited sharing class Account_Selector 
+{
+    public List<Account> selectAccountsById(Set<Id> acctIds){
+        return new Account_Selector_WithoutSharing().selectAccountsByIdElevated(acctIds);
+    } 
+
+    private without sharing Account_Selector_WithoutSharing{
+        public List<Account> selectAccountsByIdElevated(Set<Id> acctIds){
+            return [SELECT Id FROM Account WHERE Id IN : acctIds]; 
+        }
+    }
+}
+
+```
