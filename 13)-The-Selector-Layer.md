@@ -8,10 +8,13 @@ In most tech stacks when you want to represent records in a database table you c
 
 Since Salesforce already does that work for you, the Data Mapper Layer, just turns into the Selector Layer and within the Selector Layer we are basically just concerned with housing and performing queries for our respective objects. You will ideally call upon the Selector Layer every single time you need to make a query in Apex. The largest goal with this layer is to avoid having repetitive queries everywhere within the system.
 
+***
+
 ### Selector Layer Naming Conventions
 
 **_Class Names_** - Your classes should ideally follow the naming conventions of the domain layer just with Selector appended to the end of them, unless you have common cross object queries then it's a bit different.
 
+***
 
 ### Selector Layer Security
 
