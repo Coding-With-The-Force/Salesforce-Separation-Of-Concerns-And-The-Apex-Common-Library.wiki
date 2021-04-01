@@ -6,13 +6,33 @@ The Selector Layer is Salesforce is based off [Martin Fowler's Data Mapper Layer
 
 In most tech stacks when you want to represent records in a database table you create classes in your code base to represent them to hold them in memory and prep them for transit to the actual database. These are what Martin references as "objects" in the above quote. Salesforce already creates these classes for you in the background to represent your Custom and Standard Objects. It's why you can just inherently write `Case cs = new Case();` in Apex and it creates a brand new Case record for you.  
 
-Since Salesforce already does that work for you, the Data Mapper Layer, just turns into the Selector Layer and within the Selector Layer we are basically just concerned with housing and performing queries for our respective objects. You will ideally call upon the Selector Layer every single time you need to make a query in Apex. The largest goal with this layer is to avoid having repetitive queries everywhere within the system.
+Since Salesforce already does that work for you, the Data Mapper Layer, just turns into the Selector Layer and within the Selector Layer we are basically just concerned with housing and performing queries for our respective objects. You will ideally call upon the Selector Layer every single time you need to make a query in Apex. The largest goal with this layer is to avoid having repetitive queries everywhere within the system and to have some overall consistency with your object queries (the fields always queried, limits, order by clause, etc).
 
 ***
 
 ### Selector Layer Naming Conventions
 
 **_Class Names_** - Your classes should ideally follow the naming conventions of the domain layer just with Selector appended to the end of them, unless you have common cross object queries then it's a bit different.
+
+_Selector Class Naming Examples (Note that I prefer underscores in names, this is personal preference):_  
+
+```
+Accounts_Selector
+Opportunities_Selector
+OpportunityQuotes_Selector
+```
+
+**_Method Naming and Signatures_** - The names of the methods in a selector class should all start with the word "select". They should also only return a list, map or QuerySelector and should only accept bulkified parameters (Sets, Lists, Maps, etc). A few good examples of method examples are below.
+
+_Selector Method Examples_  
+
+```
+public List<sObject> selectById(Set<Id> sObjectIds)
+public List<sObject> selectByAccountId(Set<Id> accountIds)
+public Database.QueryLocator selectByLastModifiedDate(Date dateToFilterOn)
+```
+
+**__**
 
 ***
 
