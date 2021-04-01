@@ -41,3 +41,18 @@ public inherited sharing class Account_Selector
 }
 
 ```
+
+### Selector Examples
+
+**_Apex Common Examples (Suggested)_**  
+
+[Case Object Selector Example (Lots of comments)](https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/blob/main/src/classes/Apex_Common_Abstract_Task_Factory_Pattern_Example/Case_Selector.cls)  
+
+[Contact Object Selector Example](https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/blob/main/src/classes/Apex_Common_Abstract_Task_Factory_Pattern_Example/Contact_Selector.cls)  
+
+[Task Object Selector Example](https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/blob/main/src/classes/Apex_Common_Abstract_Task_Factory_Pattern_Example/Task_Selector.cls)
+
+**_Non Apex Common Examples_** 
+
+[Case Object Selector Simple Example](https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/blob/main/src/classes/Simple_SoC_Layer_Examples/Case_Selector_Simple.cls) 
+
