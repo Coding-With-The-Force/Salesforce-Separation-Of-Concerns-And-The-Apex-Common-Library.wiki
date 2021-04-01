@@ -104,3 +104,11 @@ Let's go over them and how they work:
 Inside the [fflib_Application](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_Application.cls) class there is the [UnitOfWorkFactory class](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_Application.cls#L37). Within this class there are three important methods to note:
 
 1) 
+
+**_The Service Factory_**
+
+
+**_The Selector Factory_**
+
+
+**_The Domain Factory_**
