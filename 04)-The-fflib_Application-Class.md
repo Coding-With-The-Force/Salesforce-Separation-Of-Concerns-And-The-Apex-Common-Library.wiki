@@ -12,8 +12,95 @@ Most importantly though, if you understand how interfaces, inheritance and polym
 
 Ok, if we ignore the fact that this is required for us to use the Apex Mocks library, understanding the power behind this class requires us to take a step back and formulate a real world Salesforce use case for implementing it... hopefully the following one will be easy for everyone to understand.
 
-Say for instance I have a decent sized Salesforce instance and our business has a use case to create tasks across multiple objects and the logic for creating those tasks are unique to every single object. Maybe on the Account object we create three new tasks every single time we create an account and on the Contact object we create two tasks every single time a record is created or updated in a particular way and we ideally want to call this logic on the fly from anywhere in our system. Well, no matter what we should probably place the task creation logic in our domain layer because it's relevant to each individual object, but pretend we have 35 places in the code that need to execute this logic and  
+Say for instance I have a decent sized Salesforce instance and our business has a use case to create tasks across multiple objects and the logic for creating those tasks are unique to every single object. Maybe on the Account object we create three new tasks every single time we create an account and on the Contact object we create two tasks every single time a record is created or updated in a particular way and we ideally want to call this logic on the fly from anywhere in our system. 
+
+No matter what we should probably place the task creation logic in our domain layer because it's relevant to each individual object, but pretend for a second that we have like 20 different objects we need this kind of functionality on. Maybe we need the executed logic in an abstract "task creator" button that can be placed on any lightning app builder page and maybe some overnight batch jobs need to execute the logic too. 
+
+Well... what do we do? Let's just take the abstract "Task Creator" button we might want to place on any object in our system. We could call each individual domain layer class's task creation logic in the code based on the object we were on (code example below), but that logic tree could get massive and it's not super ideal. 
+
+_Task Service example with object logic tree_
+```
+public with sharing class Task_Service_Impl
+{
+	//This method calls the task creators for each object type
+	public void createTasks(Set<Id> recordIds, Schema.SObjectType objectType)
+	{
+            if(objectType == Account.getSObjectType()){
+                new Accounts().createTasks(recordIds);
+            }
+            else if(objectType == Case.getSObjectType()){
+                new Cases().createTasks(recordIds);
+            }
+            else if(objectType == Opportunity.getSObjectType()){
+                new Opportunities().createTasks(recordIds);
+            }
+            else if(objectType == Taco__c.getSObjectType()){
+                new Tacos().createTasks(recordIds);
+            }
+            else if(objectType == Chocolate__c.getSObjectType()){
+                new Chocolates().createTasks(recordIds);
+            }
+            //etc etc for each object could go on for decades
+        }
+}
+```
+
+Maybe... just maybe there's an easier way. This is where the factory pattern and the fflib_Application class come in handy. Through the use of the factory pattern we can create an abstract Task Service that can (based on a set of records we pass to it) select the right business logic to execute in each domain layer dynamically.
+
+_Task Service example with the factory pattern ([example with a ton of comments explaining this here](https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/blob/main/src/classes/Apex_Common_Abstract_Task_Factory_Pattern_Example/Task_Service_Impl.cls))_
+```
+//Creation of the Application factory class
+public with sharing class Application
+{
+	public static final fflib_Application.ServiceFactory service =
+			new fflib_Application.ServiceFactory(
+					new Map<Type, Type>{
+							Task_Service_Interface.class => Task_Service_Impl.class}
+			);
+
+	public static final fflib_Application.DomainFactory domain =
+			new fflib_Application.DomainFactory(
+					Application.selector,
+					new Map<SObjectType, Type>{Case.SObjectType => Cases.Constructor.class,
+					Opportunity.SObjectType => Opportunities.Constructor.class,
+                                        Account.SObjectType => Accounts.Constructor.class,
+                                        Taco__c.SObjectType => Tacos.Constructor.class,
+                                        Chocolate__c.SObjectType => Chocolates.Constructor.class}
+			);
+}
+```
+```
+//The task service that anywhere can call and it will operate as expected with super minimal logic
+public with sharing class Task_Service_Impl implements Task_Service_Interface
+{
+        //This method calls the task creators for each object type
+	public void createTasks(Set<Id> recordIds, Schema.SObjectType objectType)
+	{
+		fflib_ISObjectDomain objectDomain = Application.domain.newInstance(recordIds);
+
+		if(objectDomain instanceof Task_Creator_Interface){
+			Task_Creator_Interface taskCreator = (Task_Creator_Interface)objectDomain;
+			taskCreator.createTasks(recordIds);
+		}
+	}
+}
+
+```
+
+You might be lookin at the two code examples right now like wuttttttttt how thooooo?? And I just wanna say, I fully understand that. The first time I saw this implemented I thought the same thing, but it's a pretty magical thing. Thanks to the `newInstance()` methods on the fflib_Application class and the `Task_Creator_Interface` we've implemented on the domain classes, you can dynamically generate the correct domain when the code runs and call the create tasks method. Pretty wyld right? Also if you're thinkin, "Yea that's kinda nifty Matt, but you had to create this Application class and that's a bunch of extra code." you need to step back even farther. This Application factory can be leveraged ANYWHERE IN YOUR ENTIRE CODEBASE! Not just locally in your service class. If you need to implement something similar to automatically generate opportunities or Accounts or something from tons of different objects you can leverage this exact same Application class there. In the long run, this ends up being wayyyyyyyyy less code. 
+
+If you want a ton more in depth explanation on this, please watch the tutorial video. We code a live example together so I can explain this concept. It's certainly not easy to grasp at first glance.    
 
 ***
 
-### fflib_Application class method cheat sheet
+### fflib_Application inner classes and methods cheat sheet
+
+Inside the [fflib_Application](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_Application.cls) class there are four classes that represent factories for the your unit of work, service layer, domain layer and selector layer.
+
+Let's go over them and how they work:
+
+**_The Unit of Work Factory_**
+
+Inside the [fflib_Application](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_Application.cls) class there is the [UnitOfWorkFactory class](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_Application.cls#L37). Within this class there are three important methods to note:
+
+1) 
