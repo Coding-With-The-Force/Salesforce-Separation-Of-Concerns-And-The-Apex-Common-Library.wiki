@@ -22,7 +22,7 @@
 There are many other useful methods in the [fflib_SObjectUnitOfWork](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectUnitOfWork.cls) class, but the above methods are the major ones you'll leverage most frequently.
 
 ***
-# How to Register a Callback method for an Apex Commons UOW
+### How to Register a Callback method for an Apex Commons UOW
 
 The following code example shows you how to setup a callback method for your units of work, should you need them.
 
@@ -51,7 +51,7 @@ uow.commitWork();
 ```
 ***
 
-# Apex Commons Unit of Work Limitations
+### Apex Commons Unit of Work Limitations
 
 1) Records within the same object that have lookups to each other are currently not supported. For example, if the Account object has a Lookup to itself, that relationship cannot be registered.
 
@@ -63,3 +63,16 @@ Database.insert(acctList, false);
 3) To send emails with the Apex Commons UOW you must utilize the special registerEmail method.
 
 To do these things in your own way you would need to make a new class that implements the fflib_SObjectUnitOfWork's IDML interface which we'll cover below
+
+***
+
+### How and When to use the fflib_SObjectUnitOfWork IDML Interface
+
+If your unit of work needs a custom implementation for inserting, updating, deleting, etc that is not supported by the [SimpleDML inner class](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectUnitOfWork.cls#L96) then you are gonna want to create a new class that implements the `fflib_SObjectUnitOfWork.IDML` interface. After you create that class if you were using the Application factory you would instantiate your unit of work like so `Application.uow.newInstance(new customIDMLClass());` otherwise you would initialize it using `public static fflib_SObjectUnitOfWork uow = new fflib_SObjectUnitOfWork(new List<SObjectType>{Case.SObjectType}, new customIDMLClass());`
+
+_Example of an IDML Class_
+```
+public customIDMLClass implements fflib_SObjectUnitOfWork.IDML{
+
+}
+```
