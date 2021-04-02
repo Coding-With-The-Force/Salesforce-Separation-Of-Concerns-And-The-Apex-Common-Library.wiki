@@ -2,13 +2,20 @@
 
 ### What is the fflib_SObjectUnitOfWork class?
 
-It is a foundation built to allow you to leverage the unit of work design pattern from within Salesforce. Basically this class is designed to hold your database operations in memory until you are ready to do all of your database transactions in one big transaction.
+It is a foundation built to allow you to leverage the unit of work design pattern from within Salesforce. Basically this class is designed to hold your database operations (insert, update, etc) in memory until you are ready to do all of your database transactions in one big transaction. It also handles savepoint rollbacks to ensure data consistentcy. For instance, if you are inserting Opportunities with Quotes in the same database (DML) transaction, chances are you don't wanna insert those Opportunities if your Quotes fail to insert. The unit of work class is setup to automatically handle that transaction management and roll back if anything fails.
 
+If also follows bulkification best practices to make your life even easier dealing with DML transactions.
 ***
 
 ### Why is this class used?
 
-This class is utilized so that you can super fine control over your database transactions and so that you only do DML transactions when every single record is prepped and ready to be inserted, updated, etc.
+This class is utilized so that you can have super fine control over your database transactions and so that you only do DML transactions when every single record is prepped and ready to be inserted, updated, etc.
+
+Additionally there are two reasons it is important to leverage this class (or a class like it):
+1) To allow for DML mocking in your test classes.
+2) To massively reduce duplicate code for DML transactions in your org.
+
+Think about that last one for a second... how many lines of code in your org insert, update, upsert (etc) records in your org? Then think about how much code also error handles those transaction and (if you're doing things right) how much code goes into save point rollbacks. That all adds up over time to a ton of code. This class houses it all in one centralized apex class. You'll never have to re-write all that logic again.
 
 ***
 
