@@ -22,20 +22,20 @@ Think about those last two for a second... how many lines of code in your org in
 
 ### fflib_SObjectUnitOfWork class method cheat sheet
 
-1) **registerNew() -** Registers a single record or list of records as new records that need to be created
-2) **registerRelationship(SObject, SObjectField, SObject) -** Registers a relationship between one record and another
-3) **registerDirty() -** Registers a single record or list of records to update
-4) **registerDeleted() -** Registers a single record or list of records to be deleted
-5) **registerEmail(EmailMessage) -** Registers an email message to be sent
-6) **registerWork(IDoWork) -** Registers a callback method to be called after your work has been committed to the database.
-7) **commitWork() -** Commits your unit of work (records registered) to the database. This should always be called last.   
+1) **[registerNew(SObject record)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectUnitOfWork.cls#L243) -** Registers a single record or list of records as new records that need to be created
+2) **[registerRelationship(SObject record, Schema.SObjectField relatedToField, SObject relatedTo)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectUnitOfWork.cls#L291) -** Registers a relationship between one record and another
+3) **[registerDirty(SObject record)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectUnitOfWork.cls#L341) -** Registers a single record or list of records to update
+4) **[registerDeleted(SObject record)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectUnitOfWork.cls#L464) -** Registers a single record or list of records to be deleted
+5) **[registerEmail(Messaging.Email email)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectUnitOfWork.cls#L207) -** Registers an email message to be sent
+6) **[registerWork(IDoWork work)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectUnitOfWork.cls#L199) -** Registers a callback method to be called after your work has been committed to the database.
+7) **[commitWork()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectUnitOfWork.cls#L597) -** Commits your unit of work (records registered) to the database. This should always be called last.   
 
 There are many other useful methods in the [fflib_SObjectUnitOfWork](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectUnitOfWork.cls) class, but the above methods are the major ones you'll leverage most frequently.
 
 ***
 ### How to Register a Callback method for an Apex Commons UOW
 
-The following code example shows you how to setup a callback method for your units of work, should you need them.
+The following code example shows you how to setup a callback method for your units of work using the [fflib_SObjectUnitOfWork.IDoWork interface](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectUnitOfWork.cls#L82), should you need them.
 
 ```
 public inherited sharing class HelpDeskAppPostCommitLogic implements fflib_SObjectUnitOfWork.IDoWork{
