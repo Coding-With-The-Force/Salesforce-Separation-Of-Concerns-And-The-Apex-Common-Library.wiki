@@ -14,8 +14,9 @@ This class is utilized so that you can have super fine control over your databas
 Additionally there are two reasons it is important to leverage this class (or a class like it):
 1) To allow for DML mocking in your test classes.
 2) To massively reduce duplicate code for DML transactions in your org.
+3) To make DML transaction management consistent
 
-Think about that last one for a second... how many lines of code in your org insert, update, upsert (etc) records in your org? Then think about how much code also error handles those transaction and (if you're doing things right) how much code goes into save point rollbacks. That all adds up over time to a ton of code. This class houses it all in one centralized apex class. You'll never have to re-write all that logic again.
+Think about those last two for a second... how many lines of code in your org insert, update, upsert (etc) records in your org? Then think about how much code also error handles those transaction and (if you're doing things right) how much code goes into savepoint rollbacks. That all adds up over time to a ton of code. This class houses it all in one centralized apex class. You'll never have to re-write all that logic again.
 
 ***
 
