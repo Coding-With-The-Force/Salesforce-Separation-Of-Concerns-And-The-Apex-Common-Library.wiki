@@ -2,10 +2,13 @@
 
 ### What is the fflib_SObjectUnitOfWork class?
 
+It is a foundation built to allow you to leverage the unit of work design pattern from within Salesforce. Basically this class is designed to hold your database operations in memory until you are ready to do all of your database transactions in one big transaction.
 
 ***
 
 ### Why is this class used?
+
+This class is utilized so that you can super fine control over your database transactions and so that you only do DML transactions when every single record is prepped and ready to be inserted, updated, etc.
 
 ***
 
@@ -72,7 +75,23 @@ If your unit of work needs a custom implementation for inserting, updating, dele
 
 _Example of an IDML Class_
 ```
-public customIDMLClass implements fflib_SObjectUnitOfWork.IDML{
-
+//Implementing this class allows you to overcome to limitations of the regular unit of work class.
+public with sharing class IDML_Example implements fflib_SObjectUnitOfWork.IDML
+{
+    void dmlInsert(List<SObject> objList){
+        //custom insert logic here
+    }
+    void dmlUpdate(List<SObject> objList){
+        //custom update logic here
+    }
+    void dmlDelete(List<SObject> objList){
+        //custom delete logic here
+    }
+    void eventPublish(List<SObject> objList){
+        //custom event publishing logic here
+    }
+    void emptyRecycleBin(List<SObject> objList){
+        //custom empty recycle bin logic here
+    }
 }
 ```
