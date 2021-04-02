@@ -155,5 +155,8 @@ The following is a list of trigger event methods a what they do:
 
 ***
 
-### Example Implementation of a Domain Class
+### Example Apex Common Implementation of a Domain Class
 
+[Cases Domain Layer Example](https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/blob/main/src/classes/Apex_Common_Abstract_Task_Factory_Pattern_Example/Cases.cls)
+
+[Contacts Domain Layer Example](https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/blob/main/src/classes/Apex_Common_Abstract_Task_Factory_Pattern_Example/Contacts.cls)
