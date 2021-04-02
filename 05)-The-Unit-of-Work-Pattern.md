@@ -10,3 +10,11 @@ The UOW pattern also ensures we don't have data inconsistencies in our Salesforc
 
 
 ***
+
+### Benefits of the using the Unit of Work Pattern in Salesforce
+
+There are several, but here are the biggest of them all... massive amounts of code reduction, having consistency with your DML transactions, doing the minimal DML statements feasible (bulkification) and DML mocking in unit tests. Let's figure out how we reduce the code and make it more consistent first.
+
+**_The Code Reduction and Consistency_**
+
+Think about all the places in your codebase where you insert records, error handle the inserting of your records and manage the transactional state of your records (Savepoints). Maybe if your org is new there's not a ton happening yet, but as it grows the amount of code dealing with that can become enormous and, even worse, inconsistent. I've worked in 12 year old orgs that had 8000+ lines of code just dedicated to inserting records throughout the system and with every dev who wrote the code an new variety of transaction management took place, different error handling (or none at all), etc. 
