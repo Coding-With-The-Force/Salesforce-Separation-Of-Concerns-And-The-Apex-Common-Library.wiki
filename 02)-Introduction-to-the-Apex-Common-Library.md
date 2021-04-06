@@ -21,10 +21,10 @@ Unfortunately it's not that simple. This library doesn't just automatically do t
 
 ### The Four Object Oriented Programming Concepts
 
-1) Inheritance - When a class inherits (or extends) another class and the sub class gets access to all of its publicly accessible methods and variables.  
-2) Polymorphism - When a class uses overloaded methods or overrides an inherited classes methods. 
-3) Encapsulation - Only publishing (or making public) methods and class variables that are needed for other classes to use it.
-4) Interfaces - An interface is a contract between it and a class that implements it to make sure the class has specific method signatures implemented.
+1) [Inheritance](https://en.wikipedia.org/wiki/Inheritance_(object-oriented_programming)) - When a class inherits (or extends) another class and the sub class gets access to all of its publicly accessible methods and variables.  
+2) [Polymorphism](https://en.wikipedia.org/wiki/Polymorphism_(computer_science)) - When a class uses overloaded methods or overrides an inherited classes methods. 
+3) [Encapsulation](https://en.wikipedia.org/wiki/Encapsulation_(computer_programming)) - Only publishing (or making public) methods and class variables that are needed for other classes to use it.
+4) [Interfaces](https://en.wikipedia.org/wiki/Interface_(computing)) - An interface is a contract between it and a class that implements it to make sure the class has specific method signatures implemented.
 
 [More information on the difference between Inheritance and Polymorphism](https://www.geeksforgeeks.org/difference-between-inheritance-and-polymorphism/) 
 
