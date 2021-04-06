@@ -69,7 +69,7 @@ Basically it separates your need to declare concreate class/object types in your
 
 ### Where is it used in the Apex Common Library
 
-It's leveraged heavily by the fflib_Application class, which you can find out more about here.
+It's leveraged heavily by the fflib_Application class, which you can <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/04)-The-fflib_Application-Class" target="_blank">find out more about here.</a>
 
 ***
 
@@ -77,4 +77,4 @@ It's leveraged heavily by the fflib_Application class, which you can find out mo
 
 The following code example in the repo is an example of how the factory pattern could work in a real world Salesforce implementation to allow for tasks to be created on multiple objects using a different implementation for each object.
 
-[Abstract Task Creation App](https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/tree/main/src/classes/Abstract_Task_Factory_Pattern_Example)
+[Apex Common Abstract Task Creation App](https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/tree/main/src/classes/Abstract_Task_Factory_Pattern_Example)
