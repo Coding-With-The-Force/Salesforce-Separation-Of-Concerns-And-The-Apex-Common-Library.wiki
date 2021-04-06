@@ -8,7 +8,7 @@ Table of Contents:
 
 1) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/01)-Introduction-to-the-Separation-of-Concerns-Design-Principle" target="_blank">Introduction to the Separation of Concerns Design Principle</a>   
 2) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/02)-Introduction-to-the-Apex-Common-Library" target="_blank">Introduction to the Apex Common Library</a> 
-3) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/03)-The-Factory-Pattern" target="_blank">The Factory Pattern</a>
+3) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/03)-The-Factory-Method-Pattern" target="_blank">The Factory Pattern</a>
 4) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/04)-The-fflib_Application-Class" target="_blank">The fflib_Application Class</a>
 5) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/05)-The-Unit-of-Work-Pattern " target="_blank">The Unit of Work Pattern</a>
 6) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/06)-The-fflib_SObjectUnitOfWork-Class" target="_blank">The fflib_SObjectUnitOfWork Class</a>    
