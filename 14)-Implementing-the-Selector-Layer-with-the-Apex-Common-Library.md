@@ -46,15 +46,82 @@ public inherited sharing class Contact_Selector extends fflib_SObjectSelector
 
 ### The fflib_SObjectSelector Constructor Parameters and what each of them mean
 
+When you create a Selector class that extends the fflib_SObjectSelector class you have the option to send some parameters to its constructor that determine how to the selector class functions. They are the following (in order of parameters passed to the constructor):
 
+1) Would you like to allow your class to use field sets when building the initial query fields for your selector layer class? By default this parameter is set to false.
+2) Would you like to enforce CRUD (Object level create, read, update, delete) security on your selector layer class? By default this parameter is set to true.
+3) Would you like to enforce FLS (Field level security) on your selector layer class? By default this parameter is set to false.
+4) Would you like your selected fields in your query to be sorted alphabetically when your query is created (this is literally just a [sort call on a list of strings in the code](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_QueryFactory.cls#L651))? By default this parameter is set to true.
+
+If you would like to alter any of these settings for your selector class you can do the following:
+
+```
+public inherited sharing class Contact_Selector extends fflib_SObjectSelector
+{
+        //In our selector classes constructor we are calling the fflib_SObjectSelector using the super() call
+        //and setting out parameters.
+	public Contact_Selector(){
+                //This is completely optional. If you like the defaults listed above you do not have to call the super class constructor at all.  
+		super(false, true, true, false);
+	}
+}
+
+```
+
+Note that this is completely optional, if you like the default behavior listed above, just don't bother calling the super method and overriding them!
 
 ***
 
 ### How to set the default field selection for your Selector Class
 
+One of the biggest benefits of the selector layer is selected field consistency in your queries. If 99% of the time you are querying for the subject field on your Case object, why not just query for it by default without ever thinking about it again right?? Well the getSObjectFieldList method that you implement in your Selector classes does just that. Here's how to implement that method in your selector:
+
+```
+public List<Schema.SObjectField> getSObjectFieldList(){
+        //Note that this is using concrete references to the fields, not dynamic soql (here at least). This is to ensure the system knows
+        //your code is dependent on these fields so you don't accidentally delete them some day.
+	return new List<Schema.SObjectField>{
+                        //In this list, place every field you would like to be queried for by default when creating a query
+                        //with your selector class.
+			Contact.Id,
+			Contact.Name,
+			Contact.FirstName,
+			Contact.LastName
+	};
+}
+
+```
+
+If you choose to enable field sets to allow for default field selection for your selector class, you can implement the following method to select fields from the field set to be included in your queries:
+
+```
+public override List<Schema.FieldSet> getSObjectFieldSetList(){
+    return new List<Schema.FieldSet>{SObjectType.Case.FieldSets.CaseFieldSetForSelector};
+}
+
+```
+
+The major benefit of using the field sets for query fields is you can add new fields on the fly without adding extra code. This becomes super important if you're building a managed package.
+
 ***
 
 ### How to set your default OrderBy clause in your Selector Class
+
+By default all Selector Layer Classes that extend the fflib_SObjectSelctor are ordered by the Name field (if the name field isn't available on the queried object it defaults to CreatedDate). If that's kewl with you, no need to override it, but if you'd prefer the default sort order for your select class be different then you just need to override the following method like so:
+
+```
+public override String getOrderBy(){
+    return 'Subject';
+}
+```
+
+If you wanted to order by multiple fields you would just do the following (basically just create a comma separated list in the form of a string):
+
+```
+public override String getOrderBy(){
+    return 'Subject, Name, CustomField__c, CustomLookup__r.Name';
+}
+```
 
 ***
  
