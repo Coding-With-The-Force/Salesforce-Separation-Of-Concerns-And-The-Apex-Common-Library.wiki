@@ -117,3 +117,23 @@ catch(Exception e){
     throw e;
 }
 ```
+
+***
+
+### Service Layer Examples
+
+**_Apex Common Example (Suggested)_**
+
+All three of the below classes are tied together. We'll go over how this works in the next section.
+
+[Task Service Interface](https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/blob/main/src/classes/Apex_Common_Abstract_Task_Factory_Pattern_Example/Task_Service_Interface.cls)
+
+[Task Service Class](https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/blob/main/src/classes/Apex_Common_Abstract_Task_Factory_Pattern_Example/Task_Service.cls)
+
+[Task Service Implementation Class](https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/blob/main/src/classes/Apex_Common_Abstract_Task_Factory_Pattern_Example/Task_Service_Impl.cls)  
+
+***
+
+### Next Section
+
+<a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/08)-Implementing-the-Service-Layer-with-the-Apex-Common-Library" target="_blank">Part 8: Implementing the Service Layer with the Apex Common Library </a>
