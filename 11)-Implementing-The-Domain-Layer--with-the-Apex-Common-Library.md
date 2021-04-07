@@ -160,3 +160,9 @@ The following is a list of trigger event methods a what they do:
 [Cases Domain Layer Example](https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/blob/main/src/classes/Apex_Common_Abstract_Task_Factory_Pattern_Example/Cases.cls)
 
 [Contacts Domain Layer Example](https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/blob/main/src/classes/Apex_Common_Abstract_Task_Factory_Pattern_Example/Contacts.cls)
+
+***
+
+### Next Section
+
+<a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/12)-The-Builder-Pattern" target="_blank">Part 12: The Builder Pattern</a>
