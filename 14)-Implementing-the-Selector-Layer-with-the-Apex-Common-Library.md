@@ -42,9 +42,27 @@ public inherited sharing class Contact_Selector extends fflib_SObjectSelector
 
 ```
 
-*** 
+***
 
-**_The fflib_SObjectSelector Class methods Cheat Sheet_**
+### The fflib_SObjectSelector Constructor Parameters and what each of them mean
+
+
+
+***
+
+### How to set the default field selection for your Selector Class
+
+***
+
+### How to set your default OrderBy clause in your Selector Class
+
+***
+ 
+### The fflib_SObjectSelector Class methods Cheat Sheet
 
 While there are many other methods within the [fflib_SObjectSelector class](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectSelector.cls) below are the methods most commonly utilized in implementations.
+
+***
+
+### The fflib_QueryFactory class
 
