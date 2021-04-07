@@ -48,3 +48,9 @@ The Apex Common Library was quite literally built upon the three layers outlined
 ### Example Code
 
 All of the code examples in this repo are examples of SoC in action. You can check the [whole repo out here](https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/tree/main/src/classes). For layer specific examples check out the layer specific pages of this wiki.
+
+***
+
+### Next Section
+
+<a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/02)-Introduction-to-the-Apex-Common-Library" target="_blank">Part 2: Introduction to the Apex Common Library</a>
