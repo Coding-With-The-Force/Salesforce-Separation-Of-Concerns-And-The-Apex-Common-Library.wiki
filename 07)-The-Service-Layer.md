@@ -120,6 +120,16 @@ catch(Exception e){
 
 ***
 
+### Implementing the Service Layer
+
+To find out how to implement the Service Layer using the Apex Common Library, continue reading here: <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/08)-Implementing-the-Service-Layer-with-the-Apex-Common-Library" target="_blank">Implementing the Service Layer with the Apex Common Library </a>. If you're not interested in utilizing the Apex Common Library, no worries, there are really no frameworks to implement a Service Layer (to my knowledge) because this is literally just a business logic layer so every single orgs service layer will be different. The only thing Apex Common assists with here is abstracting the service layer to assist with Unit Test mocking and to make your service class instantiations more dynamic.
+
+**_Libraries That Could Be Used for the Service Layer_**
+
+None to my knowledge although the [Apex Common Library](https://github.com/apex-enterprise-patterns/fflib-apex-common) provides a good foundation for abstracting your service layers to assist with mocking and more dynamic class instantiations.
+
+***
+
 ### Service Layer Examples
 
 **_Apex Common Example (Suggested)_**
