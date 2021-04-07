@@ -63,6 +63,19 @@ To find out how to implement the Domain Layer using Apex Commons, continue readi
 
 ***
 
+### Domain Layer Examples
+
+**_Apex Common Examples (Suggested)_**
+
+[Case Object Domain Layer Example](https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/blob/main/src/classes/Apex_Common_Abstract_Task_Factory_Pattern_Example/Cases.cls)
+
+[Contact Object Domain Layer Example](https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/blob/main/src/classes/Apex_Common_Abstract_Task_Factory_Pattern_Example/Contacts.cls)
+
+**_SFDC Trigger Framework Example_**
+
+[Case Object Domain Layer Example](https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/blob/main/src/classes/Simple_SoC_Layer_Examples/Case_Trigger_Handler.cls)
+
+
 ### Next Section
 
 <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/11)-Implementing-The-Domain-Layer--with-the-Apex-Common-Library" target="_blank">Part 11: Implementing the Domain Layer with the Apex Common Library</a>     
