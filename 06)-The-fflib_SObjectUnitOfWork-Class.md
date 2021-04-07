@@ -103,3 +103,9 @@ public with sharing class IDML_Example implements fflib_SObjectUnitOfWork.IDML
     }
 }
 ```
+
+***
+
+### Next Section
+
+<a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/07)-The-Service-Layer" target="_blank">Part 7: The Service Layer</a> 
