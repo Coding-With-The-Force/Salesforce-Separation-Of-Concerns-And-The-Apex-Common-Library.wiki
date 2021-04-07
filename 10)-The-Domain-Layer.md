@@ -43,4 +43,20 @@ In the event you are actually performing DML operations in your Domain class, yo
 
 ### Implementing the Domain Layer
 
-To find out how to implement the Domain Layer using Apex Commons, continue reading here: <a href="https://github.com/Coding-With-The-Force/Salesforce_Separation_Of_Concerns/wiki/09)-Implementing-The-Domain-Layer-with-Apex-Commons" target="_blank">Implementing the Domain Layer with the Apex Common Library</a>. If you're not interested in utilizing the Apex Common library for this layer you can implement really any trigger framework and the core of the domain layer will be covered.     
+To find out how to implement the Domain Layer using Apex Commons, continue reading here: <a href="https://github.com/Coding-With-The-Force/Salesforce_Separation_Of_Concerns/wiki/09)-Implementing-The-Domain-Layer-with-Apex-Commons" target="_blank">Implementing the Domain Layer with the Apex Common Library</a>. If you're not interested in utilizing the Apex Common library for this layer you can implement really any trigger framework and the core of the domain layer will be covered.
+
+**_Libraries That Could Be Used for the Domain Layer_**
+
+[Apex Common (Contains a framework for all layers)](https://github.com/apex-enterprise-patterns/fflib-apex-common)  
+
+[Apex Trigger Actions Framework](https://github.com/mitchspano/apex-trigger-actions-framework)
+
+[SFDC Trigger Framework](https://github.com/kevinohara80/sfdc-trigger-framework)
+
+[MyTriggers](https://github.com/appero-com/MyTriggers)
+
+***
+
+### Next Section
+
+<a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/11)-Implementing-The-Domain-Layer--with-the-Apex-Common-Library" target="_blank">Part 11: Implementing the Domain Layer with the Apex Common Library</a>     
