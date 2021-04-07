@@ -101,5 +101,5 @@ To find out how to implement the Selector Layer using Apex Commons, continue rea
 
 ### Next Section
 
-<a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/14)-Implementing-the-Service-Layer-with-the-Apex-Common-Library" target="_blank">Part 14: Implementing the Selector Layer with the Apex Common Library </a>
+<a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/14)-Implementing-the-Selector-Layer-with-the-Apex-Common-Library" target="_blank">Part 14: Implementing the Selector Layer with the Apex Common Library </a>
 
