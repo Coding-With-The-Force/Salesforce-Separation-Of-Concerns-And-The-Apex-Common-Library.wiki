@@ -266,3 +266,9 @@ public with sharing class SomeClass{
 
 
 **_The Domain Factory_**
+
+***
+
+### Next Section
+
+<a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/05)-The-Unit-of-Work-Pattern " target="_blank">Part 5: The Unit of Work Pattern</a>
