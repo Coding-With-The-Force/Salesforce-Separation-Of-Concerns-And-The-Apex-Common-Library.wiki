@@ -10,6 +10,12 @@ Since Salesforce already does that work for you, the Data Mapper Layer, just tur
 
 ***
 
+### When to make a new Selector Layer Class
+
+Whenever you need to create queries on an object you've never done queries on before, you would create a new Selector Layer Class. So for instance if you needed to create some queries for the case object to use in your service or domain layer classes, you would create a Case Selector class. There should typically be one selector class per object you intend to query on. 
+
+*** 
+
 ### Selector Layer Naming Conventions
 
 **_Class Names_** - Your classes should ideally follow the naming conventions of the domain layer just with Selector appended to the end of them, unless you have common cross object queries then it's a bit different.
@@ -75,4 +81,10 @@ public inherited sharing class Account_Selector
 **_Non Apex Common Examples_** 
 
 [Case Object Selector Simple Example](https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/blob/main/src/classes/Simple_SoC_Layer_Examples/Case_Selector_Simple.cls) 
+
+***
+
+### Next Section
+
+<a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/14)-Implementing-the-Service-Layer-with-the-Apex-Common-Library" target="_blank">Part 14: Implementing the Selector Layer with the Apex Common Library </a>
 
