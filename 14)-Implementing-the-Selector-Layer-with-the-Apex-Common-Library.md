@@ -41,3 +41,10 @@ public inherited sharing class Contact_Selector extends fflib_SObjectSelector
 }
 
 ```
+
+*** 
+
+**_The fflib_SObjectSelector Class methods Cheat Sheet_**
+
+While there are many other methods within the [fflib_SObjectSelector class](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectSelector.cls) below are the methods most commonly utilized in implementations.
+
