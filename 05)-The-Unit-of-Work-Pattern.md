@@ -24,3 +24,9 @@ Think about all the places in your codebase where you insert records, error hand
 
 
 **_DML Mocking for Unit Tests_**
+
+***
+
+### Next Section
+
+<a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/06)-The-fflib_SObjectUnitOfWork-Class" target="_blank">Part 6: The fflib_SObjectUnitOfWork Class</a>
