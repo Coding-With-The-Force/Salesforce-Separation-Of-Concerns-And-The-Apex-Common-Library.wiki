@@ -68,7 +68,22 @@ public inherited sharing class Account_Selector
 
 ```
 
-### Selector Examples
+***
+
+### Implementing the Domain Layer
+
+To find out how to implement the Domain Layer using Apex Commons, continue reading here: <a href="https://github.com/Coding-With-The-Force/Salesforce_Separation_Of_Concerns/wiki/09)-Implementing-The-Domain-Layer-with-Apex-Commons" target="_blank">Implementing the Domain Layer with the Apex Common Library</a>. If you're not interested in utilizing the Apex Common library for this layer you can implement really any trigger framework and the core of the domain layer will be covered.
+
+**_Libraries That Could Be Used for the Domain Layer_**
+
+[Apex Common (Contains a framework for all layers)](https://github.com/apex-enterprise-patterns/fflib-apex-common)  
+
+[Query.apex](https://github.com/PropicSignifi/Query.apex)
+
+
+***
+
+### Selector Layer Examples
 
 **_Apex Common Examples (Suggested)_**  
 
