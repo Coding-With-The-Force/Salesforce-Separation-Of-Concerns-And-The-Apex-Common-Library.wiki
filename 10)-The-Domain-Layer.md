@@ -75,6 +75,7 @@ To find out how to implement the Domain Layer using Apex Commons, continue readi
 
 [Case Object Domain Layer Example](https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/blob/main/src/classes/Simple_SoC_Layer_Examples/Case_Trigger_Handler.cls)
 
+***
 
 ### Next Section
 
