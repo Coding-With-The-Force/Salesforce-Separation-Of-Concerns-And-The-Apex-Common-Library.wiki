@@ -124,14 +124,72 @@ public override String getOrderBy(){
 ```
 
 ***
+
+### The fflib_QueryFactory class and Custom Queries
+
+Chances are you're gonna wanna query something that's not immediately available via the fflib_SObjectSelect class, well lucky for you the fflib_QueryFactory class is here just for that! Here is an example of a custom query via the use of the fflib_QueryFactory class (a list of all available query factory methods are at the bottom of this wiki article).
+
+```
+//This allows us to select all new cases in the system using the QueryFactory in fflib_SObjectSelector
+public List<Case> selectNewCases(){
+    return (List<Case>) Database.query(newQueryFactory().
+    selectField(Case.Origin).
+    setCondition('Status = \'New\'').
+    setLimit(1000).
+    toSOQL());
+}
+```
+There are also tons of other methods that allow you to add offsets, subselects, set ordering and more (outlined in the method cheat sheet section).
+
+***
+
+### How to Do Sub-Select Queries (Inner Queries)
+
+There's a kinda handy way to do sub-select queries by using the fflib_QueryFactory class. You can use it in your selector class's methods as outlined below:
+
+```
+//Pretend this method exists in a Case_Selector class
+public List<Case> innerQueryExample(){
+    //Using this Case_Selectors newQueryFactory method that it inherits from the fflib_SObjectSelector class it extends
+    fflib_QueryFactory caseQueryFactory = newQueryFactory();
+
+    //Creating a new instance of our Task_Selector class and using the addQueryFactorySubselect method to add the task query as a 
+    //inner query for the caseQueryFacorty
+    fflib_QueryFactory taskSubSelectQuery = new Task_Selector().addQueryFactorySubselect(caseQueryFactory);
+  
+    //Querying for our data and returning it.
+    return (List<Case>) Database.query(caseQueryFactory.toSOQL());
+}
+
+For more information on the [QueryFactory method you can take a look at the code here](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectSelector.cls#L367)
+
+For more information on the [addQueryFactorySubselect method you can take a look at the code here](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectSelector.cls)
+
+
+```
+
+***
+
+### How to do Aggregate Queries
+
+There's not really a built-in method in either the fflib_SObjectSelector or the QueryFactory class to deal with this. So you just deal with aggregate queries by building a method in your Selector Class in the following way:
+
+```
+public List<AggregateResult> selectAverageTacosPerTacoBell(){
+    List<AggregateResult> tacoData = new List<AggregateResult>();
+    for(AggregateResult result: [SELECT Id, AVG(Tacos_Sold__c) avgTacos FROM Taco_Bell__c GROUP BY Taco_Type__c]){
+        tacoData.add(result);
+    }
+    return tacoData;
+}
+
+``` 
+
+***
  
 ### The fflib_SObjectSelector Class methods Cheat Sheet
 
 While there are many other methods within the [fflib_SObjectSelector class](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectSelector.cls) below are the methods most commonly utilized in implementations.
-
-***
-
-### The fflib_QueryFactory class
 
 ***
 
