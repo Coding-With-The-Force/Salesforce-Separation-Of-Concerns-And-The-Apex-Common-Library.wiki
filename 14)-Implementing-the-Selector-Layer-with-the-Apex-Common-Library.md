@@ -216,13 +216,13 @@ While there are many other methods within the [fflib_SObjectSelector class](http
 
 5) **_[selectFields(Set<Schema.SObjectField> fields)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_QueryFactory.cls#L248)_** - Use this method to select multiple fields for your query at the same time.
 
-6) [selectFieldSet(Schema.FieldSet fieldSet)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_QueryFactory.cls#L276) - Use this method to select fields for your query from a field set.
+6) _**[selectFieldSet(Schema.FieldSet fieldSet)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_QueryFactory.cls#L276)**_ - Use this method to select fields for your query from a field set.
 
-7) [setCondition(String conditionExpression)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_QueryFactory.cls#L298) - Use this method to set the conditions for your query (basically you are setting the WHERE clause in your query. Do NOT add the WHERE to the string you pass into to this method).
+7) _**[setCondition(String conditionExpression)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_QueryFactory.cls#L298)**_ - Use this method to set the conditions for your query (basically you are setting the WHERE clause in your query. Do NOT add the WHERE to the string you pass into to this method).
 
-8) [setLimit(Integer limitCount)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_QueryFactory.cls#L311) - Sets a limit for your query.
+8) _**[setLimit(Integer limitCount)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_QueryFactory.cls#L311)**_ - Sets a limit for your query.
 
-9) [setOffset(Integer offsetCount)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_QueryFactory.cls#L324) - Sets an offset for your query.
+9) _**[setOffset(Integer offsetCount)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_QueryFactory.cls#L324)**_ - Sets an offset for your query.
 
 10) **_[addOrdering(Ordering o)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_QueryFactory.cls#L337)_** - Sets up an ORDER BY clause for your query. You need to build an [fflib_QueryFactory.Ordering object](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_QueryFactory.cls#L710) to pass to this method. There are a ton of ordering method permutations in this class, so definitely check them all out.
 
