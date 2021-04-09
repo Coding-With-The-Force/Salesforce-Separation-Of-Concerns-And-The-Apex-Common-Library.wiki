@@ -191,6 +191,47 @@ public List<AggregateResult> selectAverageTacosPerTacoBell(){
 
 While there are many other methods within the [fflib_SObjectSelector class](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectSelector.cls) below are the methods most commonly utilized in implementations.
 
+1) _**[getSObjectName()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectSelector.cls#L286)**_ - Returns the name of the object that your select was built for.
+
+2) _**[selectSObjectsById(Set<Id> idSet)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectSelector.cls#L299)**_ - Returns a query that selects all the records in your id set. It constructs a query based on the fields you declare in your selector class's getSObjectFieldsList method and orders them by whatever is represented in the [m_orderBy variable](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectSelector.cls#L65).
+
+3) **_[queryLocatorById(Set<Id> idSet)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectSelector.cls#L312)_** - This method is basically the same as the selectSObjectsById method except that it returns a query locator instead. This should be leveraged for batch classes that need query locators.
+
+4) **_[newQueryFactory](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectSelector.cls#L350)_** - This method returns a new instance of the fflib_QueryFactory class and uses your selector classes fields listed in the getSObjectFieldsList method and orders them by whatever you set the default orderby to in your selector class.
+
+5) **_[addQueryFactorySubselect(fflib_QueryFactory parentQueryFactory)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectSelector.cls#L393)_** - This method basically just creates a subselect query (an inner query) for the "parentQueryFactory" and then returns the parent query with a subselect query that represents the query for your objects selector class (more info on how this method works in the sub-select query section in this wiki article).
+
+
+***
+
+### The fflib_SObjectSelector Class methods Cheat Sheet
+
+1) **_[assertIsAccessible()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_QueryFactory.cls#L174)_** - This method checks to see if the running user can actually read to object this selector was built for.
+
+2) **_[setEnforceFLS(Boolean enforce)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_QueryFactory.cls#L185)_** - This method determines whether or not to enforce field level security on the query you are running.
+
+3) **_[setSortSelectFields(Boolean doSort)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_QueryFactory.cls#L196)_** - If you would like the list of fields selected to be selected in alphabetical order, you can use this method to make your selected fields be selected in alphabetical order.
+
+4) **_[selectField(Schema.SObjectField field)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_QueryFactory.cls#L216)_** - Use this method to select a field for your query.
+
+5) **_[selectFields(Set<Schema.SObjectField> fields)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_QueryFactory.cls#L248)_** - Use this method to select multiple fields for your query at the same time.
+
+6) [selectFieldSet(Schema.FieldSet fieldSet)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_QueryFactory.cls#L276) - Use this method to select fields for your query from a field set.
+
+7) [setCondition(String conditionExpression)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_QueryFactory.cls#L298) - Use this method to set the conditions for your query (basically you are setting the WHERE clause in your query. Do NOT add the WHERE to the string you pass into to this method).
+
+8) [setLimit(Integer limitCount)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_QueryFactory.cls#L311) - Sets a limit for your query.
+
+9) [setOffset(Integer offsetCount)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_QueryFactory.cls#L324) - Sets an offset for your query.
+
+10) **_[addOrdering(Ordering o)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_QueryFactory.cls#L337)_** - Sets up an ORDER BY clause for your query. You need to build an [fflib_QueryFactory.Ordering object](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_QueryFactory.cls#L710) to pass to this method. There are a ton of ordering method permutations in this class, so definitely check them all out.
+
+11) **_[subselectQuery(String relationshipName)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_QueryFactory.cls#L394)_** - Sets up a subquery for the query. You need to pass in a string representation of the relationship fields developer name to this method.  
+
+12) **_[toSOQL()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_QueryFactory.cls#L641)_** - Takes the fflib_QueryFactory you've just built and turns it into an actual string representation of the query that you can use in a Database.query() call.
+
+13) **_[deepClone()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_QueryFactory.cls#L686)_** - Creates a clone of your fflib_QueryBuilder query in case you'd like an easy way to generate another permutation of this query without rebuilding the whole thing.
+
 ***
 
 ### Next Section
