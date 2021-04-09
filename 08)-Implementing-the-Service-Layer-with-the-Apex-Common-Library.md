@@ -61,7 +61,6 @@ public with sharing class Task_Service_Impl implements Task_Service_Interface
 	//This method creates tasks and MUST BE IMPLEMENTED since we are implementing the Task_Service_Interface
 	public void createTasks(Set<Id> recordIds, Schema.SObjectType objectType)
 	{
-		account.getSObjectType()
 		//Getting a new instance of a domain class based purely on the ids of our records, if these were case
 		//ids it would return a Case object domain class, if they were contacts it would return a contact
 		//object domain class
