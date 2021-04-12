@@ -150,7 +150,7 @@ public with sharing class ServiceFactory extends fflib_Application.ServiceFactor
 		return super.newInstance(serviceInterfaceType);
 	}
 
-	//Creating our map of overrides by on user custom permissions
+	//Creating our map of overrides by our user custom permissions
 	private Map<String, Service_By_User_Type__mdt> getServicesByUserPermAndInterface(){
 		Map<String, Service_By_User_Type__mdt> servicesByUserType = new Map<String, Service_By_User_Type__mdt>();
 		for(Service_By_User_Type__mdt serviceByUser: Service_By_User_Type__mdt.getAll().values()){
