@@ -1,10 +1,12 @@
+### Wiki Explanation
+
 This wiki hopes to simplify the concept of [Separation of Concerns](https://en.wikipedia.org/wiki/Separation_of_concerns#:~:text=In%20computer%20science%2C%20separation%20of,code%20of%20a%20computer%20program.) in Salesforce and leveraging the [Apex Common Library](https://github.com/apex-enterprise-patterns/fflib-apex-common) to implement it. While this wiki hopes to make this easier, if you finish everything here and want even more information about this topic I would suggest reading [Andy Fawcett's Salesforce Lightning Platform Enterprise Architecture Book](https://amzn.to/2R0D4BQ). Specifically pages 159-268 for Separation of Concerns and how to use Apex Commons to implement it and pages 477-520 for information on Unit Testing and Apex Mocks. It's a lot harder to consume (in my opinion) than the wiki below, but it is loaded with valuable information. It's how I learned most of what I'm presenting to you in the repo.
 
 
 ***
 
 
-Table of Contents:
+### Table of Contents:
 
 1) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/01)-Introduction-to-the-Separation-of-Concerns-Design-Principle" target="_blank">Introduction to the Separation of Concerns Design Principle</a>   
 2) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/02)-Introduction-to-the-Apex-Common-Library" target="_blank">Introduction to the Apex Common Library</a> 
@@ -22,4 +24,11 @@ Table of Contents:
 14) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/14)-Implementing-the-Selector-Layer-with-the-Apex-Common-Library" target="_blank">Implementing the Selector Layer with the Apex Common Library </a>
 15) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/15)-The-Difference-Between-Unit-Tests-and-Integration-Tests" target="_blank">The Difference Between Unit Tests and Integration Tests</a>
 16) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/16)-Unit-Test-Mocks-with-Separation-of-Concerns" target="_blank">Unit Test Mocks with Separation of Concerns</a>  
-17) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/17)-Implementing-Mock-Unit-Testing-with-Apex-Mocks" target="_blank">Implementing Mock Unit Testing with Apex Mocks</a> 
+17) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/17)-Implementing-Mock-Unit-Testing-with-Apex-Mocks" target="_blank">Implementing Mock Unit Testing with Apex Mocks</a>
+
+***
+
+### Example Scenarios (Practice Time!)
+
+1) Example Apex Commons Scenario - Building an Abstract Case Management System
+2) Example Apex Mocks Scenario - Mocking the Abstract Case Management System 
