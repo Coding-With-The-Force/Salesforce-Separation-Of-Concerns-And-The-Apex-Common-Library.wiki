@@ -124,7 +124,7 @@ Alright, let's tie everything together piece by piece. Pretend we've got a custo
 
 ```
 /*
-   @description: This method is an override for the prebuilt fflib_Application.ServiceFactory that allows
+   @description: This class is an override for the prebuilt fflib_Application.ServiceFactory that allows
    us to dynamically call service classes based on the running users custom permissions.
  */
 
