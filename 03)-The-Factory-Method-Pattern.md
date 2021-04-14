@@ -2,7 +2,7 @@
 
 ### What is the Factory Method Pattern?
 
-The [factory method pattern](https://en.wikipedia.org/wiki/Factory_method_pattern) is one of the most popular [Creational Design Patterns](https://en.wikipedia.org/wiki/Creational_pattern) leveraged in software development. It allows you to create objects (or instantiate classes) without having to specify the exact class that is being created. Say for instance you have a service class that can be called by multiple object types and those object types each have their own object specific implementation for creating tasks for them. Instead of writing a ton of if else's in the service class to determine which class should be constructed, you could leverage the factory method pattern and massively reduce your code. 
+The [factory method pattern](https://www.youtube.com/watch?v=EcFVTgRHJLM) leveraged in software development. It allows you to create objects (or instantiate classes) without having to specify the exact class that is being created. Say for instance you have a service class that can be called by multiple object types and those object types each have their own object specific implementation for creating tasks for them. Instead of writing a ton of if else's in the service class to determine which class should be constructed, you could leverage the factory method pattern and massively reduce your code. 
 
 ***
 
