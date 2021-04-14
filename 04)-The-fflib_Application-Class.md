@@ -101,7 +101,7 @@ Let's go over them and how they work:
 
 **_The Unit of Work Factory_**
 
-Inside the [fflib_Application](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_Application.cls) class there is the [UnitOfWorkFactory class](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_Application.cls#L37). Let's first figure out how to initialize this class:
+Inside the [fflib_Application](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_Application.cls) class there is the [UnitOfWorkFactory class](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_Application.cls#L37). Let's first figure out how to instantiate this class:
 
 ```
 //The constructor for this class requires you to pass a list of SObject types in the dependency order. So in this instance Accounts would always be inserted before your Contacts and Contacts before Cases, etc.
@@ -114,8 +114,10 @@ public static final fflib_Application.UnitOfWorkFactory UOW =
 			Task.SObjectType}
 	);
 ```
+---
 
-After creating this unit of work variable above ^ there are four important new instance methods you can leverage to generate a new unit of work:
+After creating this unit of work variable above ^ in your Application class [example here](https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/blob/main/src/classes/Apex_Common_Abstract_Task_Factory_Pattern_Example/Application.cls) there are four important new instance methods you can leverage to generate a new unit of work:
+ 
 
 1) _**[newInstance()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_Application.cls#L57)**_ - This creates a new instance of the unit of work using the SObjectType list passed in the constructor.
 
@@ -139,7 +141,7 @@ public with sharing class SomeClass{
     }
 }
 ```
-
+---
 2) [newInstance(fflib_SObjectUnitOfWork.IDML dml)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_Application.cls#L71) - This creates a new instance of the unit of work using the SObjectType list passed in the constructor and a new IDML implementation to do custom DML work not inherently supported by the [fflib_SObjectUnitOfWork class](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectUnitOfWork.cls). More info on the [IDML interface here](https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/06)-The-fflib_SObjectUnitOfWork-Class)
 
 _**newInstance(fflib_SObjectUnitOfWork.IDML dml) Example Method Call**_
@@ -182,7 +184,7 @@ public with sharing class SomeClass{
     }
 }
 ```
-
+---
 3) **_[newInstance(List<SObjectType> objectTypes)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_Application.cls#L88)_** - This creates a new instance of the unit of work and overwrites the SObject type list passed in the constructor so you can have a custom order if you need it.
 
 _**newInstance(List<SObjectType> objectTypes) Example Method Call**_
@@ -210,7 +212,7 @@ public with sharing class SomeClass{
     }
 }
 ```
-
+---
 4) **_[newInstance(List<SObjectType> objectTypes, fflib_SObjectUnitOfWork.IDML dml)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_Application.cls#L104)_** - This creates a new instance of the unit of work and overwrites the SObject type list passed in the constructor so you can have a custom order if you need it and a new IDML implementation to do custom DML work not inherently supported by the [fflib_SObjectUnitOfWork class](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectUnitOfWork.cls). More info on the [IDML interface here](https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/06)-The-fflib_SObjectUnitOfWork-Class)
 
 _**newInstance(newInstance(List<SObjectType> objectTypes, fflib_SObjectUnitOfWork.IDML dml) Example Method Call**_
@@ -258,14 +260,137 @@ public with sharing class SomeClass{
     }
 }
 ```
+***
 
 **_The Service Factory_**
 
+Inside the [fflib_Application](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_Application.cls) class there is the [ServiceFactory class](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_Application.cls#L123). Let's first figure out how to instantiate this class:
+
+```
+//This allows us to create a factory for instantiating service classes. You send it the interface for your service class
+//and it will return the correct service layer class
+//Exmaple initialization: Object objectService = Application.service.newInstance(Task_Service_Interface.class);
+public static final fflib_Application.ServiceFactory service =
+	new fflib_Application.ServiceFactory(new Map<Type, Type>{
+		SObject_SharingService_Interface.class => SObject_SharingService_Impl.class
+	});
+
+```
+---
+
+After creating this service variable above ^ in your Application class [example here](https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/blob/main/src/classes/Apex_Common_Abstract_Task_Factory_Pattern_Example/Application.cls) there is one important new instance method you can leverage to generate a new service class instance:
+
+1) _**[newInstance(Type serviceInterfaceType)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_Application.cls#L151)**_ - This method sends back an instance of your service implementation class based on the interface you send in to it.
+
+newInstance(Type serviceInterfaceType) Example method call:
+```
+//This is using the service variable above that we would've created in our Application class
+Application.service.newInstance(Task_Service_Interface.class);
+```
+
+***
 
 **_The Selector Factory_**
+Inside the [fflib_Application](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_Application.cls) class there is the [SelectorFactory class](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_Application.cls#L174). Let's first figure out how to instantiate this class:
 
+```
+//This allows us to create a factory for instantiating selector classes. You send it an object type and it sends
+//you the corresponding selectory layer class.
+//Example initialization: fflib_ISObjectSelector objectSelector = Application.selector.newInstance(objectType);
+public static final fflib_Application.SelectorFactory selector =
+	new fflib_Application.SelectorFactory(
+		new Map<SObjectType, Type>{
+			Case.SObjectType => Case_Selector.class,
+			Contact.SObjectType => Contact_Selector.class,
+			Task.SObjectType => Task_Selector.class}
+	);
+```
+---
+
+After creating this selector variable above ^ in your Application class [example here](https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/blob/main/src/classes/Apex_Common_Abstract_Task_Factory_Pattern_Example/Application.cls) there are three important methods you can leverage to generate a new selector class instance:
+
+1) [newInstance(SObjectType sObjectType)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_Application.cls#L198) - This method will generate a new instance of the selector based on the object type passed to it. So for instance if you have an Opportunity_Selector class and pass Opportunity.SObjectType to the newInstance method you will get back your Opportunity_Selector class (pending you have configured it this way in your Application class map passed to the class.
+
+newInstance(SObjectType sObjectType) Example method call: 
+
+```
+//This is using the selector variable above that we would've created in our Application class
+Application.selector.newInstance(Case.SObjectType);
+```
+
+---
+
+2) [selectById(Set<Id> recordIds)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_Application.cls#L221) - This method, based on the ids you pass will automatically call your registered selector layer class for the set of ids object type. It will then call the selectSObjectById method that all Selector classes must implement and return a list of sObjects to you.
+
+selectById(Set<Id> recordIds) Example method call:
+
+```
+//This is using the selector variable above that we would've created in our Application class
+Application.selector.selectById(accountIdSet);
+```
+
+---
+
+3) [selectByRelationship(List<SObject> relatedRecords, SObjectField relationshipField)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_Application.cls#L249) - This method, based on the relatedRecords and the relationship field passed to it will generate a selector layer class for the object type in the relationship field. So say you were querying the Contact object and you wanted an Account Selector class, you could call this method it, pass the list of contacts you queried for and the AccountId field to have an Account Selector returned to you (pending that selector was configured in the Application show above in this wiki article).
+
+selectByRelationship(List<SObject> relatedRecords, SObjectField relationshipField) Example method call:
+
+```
+//This is using the selector variable above that we would've created in our Application class
+Application.selector.selectByRelationship(contactList, Contact.AccountId);
+```
+
+***
 
 **_The Domain Factory_**
+
+Inside the [fflib_Application](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_Application.cls) class there is the [DomainFactory class](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_Application.cls#L271). Let's first figure out how to instantiate this class:
+
+```
+//This allows you to create a factory for instantiating domain classes. You can send it a set of record ids and
+//you'll get the corresponding domain layer.
+//Example initialization: fflib_ISObjectDomain objectDomain = Application.domain.newInstance(recordIds);
+public static final fflib_Application.DomainFactory domain =
+	new fflib_Application.DomainFactory(
+		Application.selector,
+		new Map<SObjectType, Type>{Case.SObjectType => Cases.Constructor.class,
+		Contact.SObjectType => Contacts.Constructor.class}
+	);
+```
+---
+
+After creating this domain variable above ^ in your Application class [example here](https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/blob/main/src/classes/Apex_Common_Abstract_Task_Factory_Pattern_Example/Application.cls) there are three important methods you can leverage to generate a new domain class instance:
+
+1) [newInstance(Set<Id> recordIds)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_Application.cls#L304) - This method creates a new instance of your domain class based off the object type in the set of ids you pass it.
+
+newInstance(Set<Id> recordIds) Example method call:
+
+```
+Application.domain.newInstance(accountIdSet);
+
+```
+
+---
+
+2) [newInstance(List<SObject> records)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_Application.cls#L318) - This method creates a new instance of your domain class based off the object type in the list of records you pass it.
+
+newInstance(List<SObject> records) Example method call:
+
+```
+Application.domain.newInstance(accountList);
+
+```
+
+---
+
+3) [newInstance(List<SObject> records, SObjectType domainSObjectType)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_Application.cls#L350) - This method will create a newInstance of the domain class based on the object type and record list passed to it.
+
+newInstance(List<SObject> records, SObjectType domainSObjectType) Example method call:
+
+```
+Application.domain.newInstance(accountList, Account.SObjectType);
+
+```
 
 ***
 
