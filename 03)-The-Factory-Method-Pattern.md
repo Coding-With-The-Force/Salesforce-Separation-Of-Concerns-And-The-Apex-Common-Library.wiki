@@ -19,8 +19,9 @@ public with sharing class Task_Service_Impl
 	public void createTasks(Set<Id> recordIds, Schema.SObjectType objectType)
 	{
             if(objectType == Account.getSObjectType()){
+
                 //Accounts (and the other object types below) is not the same as the regular Account object. 
-                //This is further explain in the domain layer section of this wiki. Basically you name your domain class
+                //This is further explained in the domain layer section of this wiki. Basically you name your domain class
                 //the plural version of the object the domain represents
                 new Accounts().createTasks(recordIds);
             }
