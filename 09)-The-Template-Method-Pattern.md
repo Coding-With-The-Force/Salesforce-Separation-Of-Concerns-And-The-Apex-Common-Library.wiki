@@ -8,7 +8,8 @@ The [Template Method Pattern](https://youtu.be/7ocpwK9uesw) is one of the more p
 
 ### Why is it Useful?
 
-
+This pattern is extremely useful because it allows you to define the core, generic parts of a class implementation (so it doesn't need to be re-built over and over), while also allowing different developers the ability to implement their unique logic for their specific implementation. Take for instance a simple trigger handler class.
+//Continue this later
 
 ***
 
