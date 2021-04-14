@@ -45,7 +45,7 @@ _**Creating Tasks for Different Objects (Factory Pattern):**_
 public with sharing class Task_Service_Impl implements Task_Service_Interface
 {
         //This method calls the task creators for each object type
-	public void createTasks(Set<Id> recordIds, Schema.SObjectType objectType)
+	public void createTasks(Set<Id> recordIds)
 	{
 		fflib_ISObjectDomain objectDomain = Application.domain.newInstance(recordIds);
 
