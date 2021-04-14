@@ -2,6 +2,8 @@
 
 ### What is the Template Method Pattern?
 
+The [Template Method Pattern](https://youtu.be/7ocpwK9uesw) is one of the more popular [Behavioral Design Pattern](https://sourcemaking.com/design_patterns/behavioral_patterns). The Template Design Pattern basically is creating a class you can extend that has some core functionality pre-built, but expects you to fill out (although not explicitly) other methods that you can override to actually get much benefit out of it. 
+
 ***
 
 ### Why is it Useful?
