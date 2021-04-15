@@ -44,6 +44,38 @@ trigger NameOfDomainLayerClass_Trigger on YourObject (before insert, before upda
 
 ***
 
+### How to Access the Trigger variables in your Domain Class
+
+Technically, you could leverage trigger.new, trigger.oldMap etc in your domain class... however you shouldn't for two reasons. The first reason is you will likely (at some point) want to call some aspects of your Domain class from outside a trigger context. If your Domain relies on the trigger context to operate, that's less than ideal. The second reason is you can't mock the trigger context, so a ton of benefit of setting up these separation of concerns will be lost. Short story, never access trigger context variables directly in your domain class. 
+
+No you might be wondering, "This Domain class is supposed to be able to run in trigger context... I need to access those variables!!". No worries, you can still access them when you need them. If you've worked in SF long enough, with time you start to learn the only trigger context variables you need access to are trigger.new and trigger.oldMap. The rest typically really shouldn't be used. Trust me... you don't need them.
+
+So how do you access trigger.new? In the code above we setup this constructor in the domain:
+
+```
+//This sets up the super class (fflib_SObjectDomain) to have the records variable filled out
+public Cases(List<Case> caseRecords){
+	super(caseRecords);
+	Cases.getTriggerEvent(Cases.class).disableBeforeInsert();
+}
+```
+
+In a trigger context this is run and it automatically sets up trigger.new in the [Records variable](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#47) in the fflib_SObjectDomain class you Domain class extends. You can see how it fills it out [in the constructor here](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L137). So you can always access your trigger.new list via the Records variable your domain class should always have access to.
+
+How do you access trigger.oldMap?? Well, the only time you need trigger.oldMap are in update operations, so that's the only time it's accessible. When you setup your onBeforeUpdate or onAfterUpdate methods in your Domain class you'll set them up like what you see below:
+
+```
+public override void onBeforeUpdate(Map<Id, SObject> existingRecords){
+    //existingRecords is trigger.oldMap
+} 
+```
+
+In trigger context when onBeforeUpdate gets called, trigger.oldMap is passed in to the existingRecords variable and you're free to use it as you please. 
+
+There you have it! That's it! Simpler than you maybe thought... maybe, lol.
+
+***
+
 ### The fflib_SObject Domain Class methods Cheat Sheet
 
 While there are many other accessible methods in the [fflib_SObjectDomain class](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls) below are the methods most commonly utilized in implementations. 
@@ -55,7 +87,7 @@ While there are many other accessible methods in the [fflib_SObjectDomain class]
 5)  **[onBeforeUpdate(Map<Id, SObject>)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L170) -** This method is called in the handleBeforeUpdate method and exists so that you can override it to place logic that should occur during a before update action in a trigger.  
 6)  **[onBeforeDelete()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L175) -** This method is called in the handleBeforeDelete method and exists so that you can override it to place logic that should occur during a before delete action in a trigger.  
 7)  **[onAfterInsert()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#180) -** This method is called in the handleAfterInsert method and exists so that you can override it to place logic that should occur during an after insert action in a trigger.  
-8)  **[onAfterUpdate(Map<Id, SObject)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L185) -** This method is called in the handleAfterUpdate method and exists so that you can override it to place logic that should occur during an after update action in a trigger.
+8)  **[onAfterUpdate(Map<Id, SObject>)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L185) -** This method is called in the handleAfterUpdate method and exists so that you can override it to place logic that should occur during an after update action in a trigger.
 9)  **[onAfterDelete()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L190) -** This method is called in the handleAfterDelete method and exists so that you can override it to place logic that should occur during an after delete action in a trigger.  
 10)  **[onAfterUndelete()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L195) -** This method is called in the handleAfterUndelete method and exists so that you can override it to place logic that should occur during an after undelete action in a trigger.   
 11)  **[handleBeforeInsert()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L200) -** This method is called in the triggerHandler method when a beforeInsert is happening in the trigger. By default it calls the onApplyDefaults method and the onBeforeInsert method but it can be overridden and implemented in a different way if desired.     
