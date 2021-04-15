@@ -14,7 +14,9 @@ The Domain Layer will allow you on an object by object basis have an object orie
 
 ### When to make a new Domain Layer Class
 
-Basically, at the very least, anytime you need to make a trigger on an object you should implement a Domain Class. However this is a bit generalized, sometimes you don't actually need a trigger on an object, but you have object specific behavior that should be implemented in a Domain class. For instance, if you have an object that doesn't need a trigger, but it has a very specific way it should have its tasks created and you need to create those classes in a service class, you should probably create a Domain Layer class for that object and put that task creation behavior there. 
+Basically, at the very least, anytime you need to make a trigger on an object you should implement a Domain Class. However this is a bit generalized, sometimes you don't actually need a trigger on an object, but you have object specific behavior that should be implemented in a Domain class. For instance, if you have an object that doesn't need a trigger, but it has a very specific way it should have its tasks created, you should probably create a Domain Layer class for that object and put that task creation behavior there. 
+
+A domain layer class is essentially a mixture of a trigger handler class and a class that represents object specific behaviors. 
 
 *** 
 
