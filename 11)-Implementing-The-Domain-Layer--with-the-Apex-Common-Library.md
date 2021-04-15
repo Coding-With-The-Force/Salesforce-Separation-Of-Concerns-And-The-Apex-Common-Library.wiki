@@ -50,19 +50,20 @@ Technically, you could leverage trigger.new, trigger.oldMap etc in your domain c
 
 Now you might be wondering, "This Domain class is supposed to be able to run in trigger context... I need to access those variables!!". No worries, you can still access them when you need them. If you've worked in SF long enough, with time you start to learn the only trigger context variables you need access to are trigger.new and trigger.oldMap. The rest typically really shouldn't be used. Trust me... you don't need them.
 
-So how do you access trigger.new? In the code above we setup this constructor in the domain:
+So how do you actually get access to trigger.oldMap and trigger.new? Well that requires us to take a closer look at [the triggerHandler method](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L392) in the fflib_SObjectDomain class that our actual triggers call (example just above this section).
+
+Basically when our trigger calls that triggerHandler method, it eventually runs the code below ([source code here](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L430)):
 
 ```
-//This sets up the super class (fflib_SObjectDomain) to have the records variable filled out
-public Cases(List<Case> caseRecords){
-	super(caseRecords);
-	Cases.getTriggerEvent(Cases.class).disableBeforeInsert();
-}
+ if(isInsert) domainObject = domainConstructor.construct(newRecords);
+ else if(isUpdate) domainObject = domainConstructor.construct(newRecords);
+ else if(isDelete) domainObject = domainConstructor.construct(oldRecordsMap.values());
+ else if(isUndelete) domainObject = domainConstructor.construct(newRecords);
 ```
 
-In a trigger context this is run and it automatically sets up trigger.new in the [Records variable](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#47) in the fflib_SObjectDomain class you Domain class extends. You can see how it fills it out [in the constructor here](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#L137). So you can always access your trigger.new list via the Records variable your domain class should always have access to.
+The code above essentially passes trigger.new to the [Records variable](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls#47) in the fflib_SObjectDomain class you Domain class extends when you are doing and insert, update or undelete operation; and it passes in trigger.oldMap.values to the Records variable if you are doing a delete operation.
 
-How do you access trigger.oldMap?? Well, the only time you need trigger.oldMap are in update operations, so that's the only time it's accessible. When you setup your onBeforeUpdate or onAfterUpdate methods in your Domain class you'll set them up like what you see below:
+Ok that's cool, but how do you access trigger.oldMap when you need it?? Well, the only time you need trigger.oldMap are in update operations, so that's the only time it's accessible. When you setup your onBeforeUpdate or onAfterUpdate methods in your Domain class you'll set them up like what you see below:
 
 ```
 public override void onBeforeUpdate(Map<Id, SObject> existingRecords){
