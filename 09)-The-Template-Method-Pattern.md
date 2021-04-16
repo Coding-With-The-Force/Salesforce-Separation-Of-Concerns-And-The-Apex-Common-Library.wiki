@@ -8,12 +8,13 @@ The [Template Method Pattern](https://youtu.be/7ocpwK9uesw) is one of the more p
 
 ### Why is it Useful?
 
-This pattern is extremely useful because it allows you to define the core, generic parts of a class implementation (so it doesn't need to be re-built over and over), while also allowing different developers the ability to implement their unique logic for their specific implementation. Take for instance a simple trigger handler class.
-//Continue this later
+This pattern is extremely useful because it allows you to define the core, generic parts of a class implementation (so it doesn't need to be re-built over and over), while also allowing different developers the ability to implement their unique logic for their specific implementation. Take for instance a simple trigger handler framework. Most of these use the template method pattern. The core functionality is there (when to run a before insert method or how to handle certain trigger context variables, etc) but the object specific logic methods are overridable. For instance, the methods that determine what to do on the insert of an object, that would be overriden in an extended sub class and then on an object by object basis that logic would be able to differ.
 
 ***
 
 ### Where does it fit into Separation of Concerns?
+
+This fits into the concept of SoC because this pattern makes sure that you don't repeat yourself ([the DRY principle](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself)) and you write the minimal amount of code. Basically it allows you to separate out the generic code from the object specific code that has to be executed. You only write the generic code once and then allow subclasses to extend your template class and implement logic for those empty methods in your template class that need to have object or service specific logic. 
 
 ***
 
@@ -24,6 +25,9 @@ This design pattern is leveraged heavily by the [fflib_SObjectDomain](https://gi
 ***
 
 ### Example Code (Abstract Task Creation App)
+[fflib_SObjectDomain class](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectDomain.cls) - This class in the Apex Common library uses the template method pattern. Observe the many empty overridable methods (onBeforeInsert, onValidate, onBeforeUpdate, etc). It is expecting that a subclass will extend it and override one or more of those methods to make any true functionality occur.
+
+[Cases domain class that extends the fflib_SObjectDomain Template Class](https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/blob/main/src/classes/Apex_Common_Abstract_Task_Factory_Pattern_Example/Cases.cls) - The methods onApplyDefaults and onValidate are empty methods in the template class (the fflib_SObjectDomain class) that you need to implement in your subclasses to have any functionality happen.
 
 ***
 
