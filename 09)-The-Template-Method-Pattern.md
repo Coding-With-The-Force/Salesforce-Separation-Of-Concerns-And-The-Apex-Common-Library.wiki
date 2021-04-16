@@ -2,13 +2,13 @@
 
 ### What is the Template Method Pattern?
 
-The [Template Method Pattern](https://youtu.be/7ocpwK9uesw) is one of the more popular [Behavioral Design Pattern](https://sourcemaking.com/design_patterns/behavioral_patterns). The Template Design Pattern basically is creating a skeleton class that a sub class can  extend that has some core functionality pre-built, but expects you to fill out (although not explicitly) other methods, that you can override in your sub class, to actually get much benefit out of it. Most trigger frameworks in existence leverage the Template Method Pattern. In fact there are a lot of frameworks in existence out there that leverage this pattern and I'm not even sure the creators know they leveraged it.
+The [Template Method Pattern](https://youtu.be/7ocpwK9uesw) is one of the more popular [Behavioral Design Pattern](https://sourcemaking.com/design_patterns/behavioral_patterns). The Template Design Pattern basically is creating a genericized skeleton class that a sub class can  extend and add functionality to. The genericized skeleton class has some core functionality pre-built, but expects you to fill out (although not explicitly) other overridable methods in your sub class, to actually get much benefit out of it. Most trigger frameworks in existence leverage the Template Method Pattern. In fact there are a lot of frameworks in existence out there that leverage this pattern and I'm not even sure the creators know they leveraged it.
 
 ***
 
 ### Why is it Useful?
 
-This pattern is extremely useful because it allows you to define the core, generic parts of a class implementation (so it doesn't need to be re-built over and over), while also allowing different developers the ability to implement their unique logic for their specific implementation. Take for instance a simple trigger handler framework. Most of these use the template method pattern. The core functionality is there (when to run a before insert method or how to handle certain trigger context variables, etc) but the object specific logic methods are overridable. For instance, the methods that determine what to do on the insert of an object, that would be overriden in an extended sub class and then on an object by object basis that logic would be able to differ.
+This pattern is extremely useful because it allows you to define the core, generic parts of a class implementation (so it doesn't need to be re-built over and over), while also allowing different developers the ability to implement their unique logic for their specific implementation. Take for instance a simple trigger handler framework. Most of these use the template method pattern. The core functionality is there (when to run a before insert method or how to handle certain trigger context variables, etc) but the object specific logic methods are overridable. For instance, the methods that determine what to do on the insert of a record, that would be overridden in an extended sub class and then on an object by object basis that logic would be able to differ.
 
 ***
 
