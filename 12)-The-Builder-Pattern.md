@@ -135,7 +135,7 @@ This design pattern is leveraged heavily by the [fflib_QueryFactory](https://git
 
 The [fflib_QueryFactory class](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_QueryFactory.cls) is an example of a class designed using the builder pattern.
 
-The [https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/blob/main/src/classes/Apex_Common_Abstract_Task_Factory_Pattern_Example/Case_Selector.cls#L43](Case_Selector) class I've created has several examples of how it looks when you call and utilize a class leveraging the builder pattern.
+The [Case_Selector](https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/blob/main/src/classes/Apex_Common_Abstract_Task_Factory_Pattern_Example/Case_Selector.cls#L43) class I've created has several examples of how it looks when you call and utilize a class leveraging the builder pattern.
 
 ***
 
