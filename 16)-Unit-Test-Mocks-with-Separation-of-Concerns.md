@@ -2,7 +2,7 @@
 
 ### How does Unit Testing fit into Separation of Concerns?
 
-The answer to this is simple, with Separation of Concerns, there is no unit testing, it just simply isn't possible. To unit test you need to be able to create stub (mock) classes to send into your class you are testing via dependency injection (or through the use of a factory, more on this in the next section). If all of your concerns are in one class (DML transactions, SOQL queries, service method, domain methods, etc) you cannot fake anything. Let's take a look at a couple examples to illustrate this problem:
+The answer to this is simple, without Separation of Concerns, there is no unit testing, it just simply isn't possible. To unit test you need to be able to create stub (mock) classes to send into your class you are testing via dependency injection (or through the use of a factory, more on this in the next section). If all of your concerns are in one class (DML transactions, SOQL queries, service method, domain methods, etc) you cannot fake anything. Let's take a look at a couple examples to illustrate this problem:
 
 **_Unit Testing a class with SoC Implemented_**
 
