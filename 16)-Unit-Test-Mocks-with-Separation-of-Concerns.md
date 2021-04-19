@@ -151,6 +151,12 @@ It's not a simple path unfortunately, there is a lot of work ahead of you to sta
 
 ***
 
+### Additional Information
+
+If the above didn't make how to implement mocking via separation of concerns any clearer, [I also have a video covering the subject here.](https://youtu.be/-esf8Q_Vp7U)
+
+***
+
 ### Next Section
 
 <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/17)-Implementing-Mock-Unit-Testing-with-Apex-Mocks" target="_blank">Part 17: Implementing Mock Unit Testing with Apex Mocks</a> 
