@@ -4,21 +4,138 @@
 
 The answer to this is simple, with Separation of Concerns, there is no unit testing, it just simply isn't possible. To unit test you need to be able to create stub (mock) classes to send into your class you are testing via dependency injection (or through the use of a factory, more on this in the next section). If all of your concerns are in one class (DML transactions, SOQL queries, service method, domain methods, etc) you cannot fake anything. Let's take a look at a couple examples to illustrate this problem:
 
-**_Testing a class with SoC Implemented_**
+**_Unit Testing a class with SoC Implemented_**
 
 ```
+//This is the class we would be testing
+public with sharing class SoC_Class
+{
+	private DomainClass domainLayerClass;
+	private SelectorClass selectorLayerClass;
+
+	public SoC_Class(){
+		//This is calling our private constructor below
+		this(new domainLayerClass(), new selectorLayerClass());
+	}
+
+	//Using a private constructor here so our test class can pass in dependencies we would
+	//like to mock in our unit tests
+	@TestVisible
+	private SoC_Class(DomainClass domainLayerClass, SelectorClass selectorLayerClass){
+		this.domainLayerClass = domainLayerClass;
+		this.selectorLayerClass = selectorLayerClass;
+	}
+
+	public List<Case> updateCases(Set<Id> objectIds){
+		//Because of our dependency injection in the private constructor above we can mock the results of these class calls.
+		List<Case> objList = selectorLayerClass.selectByIds(objectIds);
+		if(!objList.isEmpty()){
+			List<Case> objList = domainLayerClass.updateCases(objList);
+			return objList;
+		}
+		else{
+			throw new Custom_Exception();
+		}
+	}
+}
+
+//This is the class that we build to unit test the class above
+@IsTest
+public with sharing class SoC_Class_Test
+{
+	@IsTest
+	private static void updateCases_OppListResults_UnitTest(){
+		//Creating a new fake case id using the IdGenerator class. We do this
+		//to avoid unnecessary dml insert statements. Note how the same id is used everywhere.
+		Id mockCaseId = fflib_IDGenerator.generate(Case.SObjectType);
+		//Creating a set of ids that we pass to our methods.
+		Set<Id> caseIds = new Set<Id>{mockCaseId};
+		//Creating the list of cases we'll return from our selector method
+		List<Case> caseList = new List<Case>{new Case(Id = mockCaseId, Subject = 'Hi', Status = 'New', Origin = 'Email')};
+		List<Case> updatedCaseList = new List<Case>{new Case(Id = mockCaseId, Subject = 'Panther', Status = 'Chocolate', Origin = 'Email')};
+
+		//Creating our mock class representations by using the ApexMocks class's mock method
+		//and passing it the appropriate class type.
+		fflib_ApexMocks mocks = new fflib_ApexMocks();
+		DomainClass mockDomain = (DomainClass) mocks.mock(DomainClass.class);
+		SelectorClass mockSelector = (SelectorClass) mocks.mock(SelectorClass.class);
+
+		//After you've setup your mocks above, we need to stub (or setup the expected
+		//method calls and what they would return.
+		mocks.startStubbing();
+
+		//This is the actual selectByIds method that we call in the
+		//createNewOpportunities method that we are testing
+		//Here we are setting up the fake return result it will return.
+		mocks.when(mockSelector.selectByIds(caseIds)).thenReturn(caseList);
+
+		mocks.when(mockDomain.updateCases(caseList)).thenReturn(updatedCaseList);
+
+		//When you are done setting these up, DO NOT FORGET to call the stopStubbing method
+		//or you're gonna waste hours of your life confused
+		mocks.stopStubbing();
+
+		Test.startTest();
+		List<Case> updatedCases = new SoC_Class().updateCases(caseIds);
+		Test.stopTest();
+
+		System.assertEquals('Panther', updatedCases[0].Subject, 'Case subject not updated');
+		//Verifying this method was never called, we didn't intend to call it, so
+		//just checking we didn't
+		((Cases)mocks.verify(mockDomain, mocks.never().description('This method was called but it shouldn\'t have been'))).createOpportunities();
+		//Checking that we did indeed call the createTasks method as expected.
+		((Cases)mocks.verify(mockDomain)).updateCases(caseList);
+	}
+}
 
 ```
 
 Above you can see we are passing in fake/mock classes to the class we are testing and staging fake return results for the class methods we are calling. Thanks to separating out our concerns this is possible. Let's take a look at how impossible this is without SoC in place.
 
-**_Testing a class without SoC Implemented_**
+**_Unit Testing a class without SoC Implemented_**
+
+```
+//This is the class we would be testing
+public with sharing class No_SoC_Class
+{
+	public List<Case> updateCases(Set<Id> objectIds){
+		//Because of our dependency injection in the private constructor above we can mock the results of these class calls.
+		List<Case> objList = [SELECT Id, Name FROM Case WHERE Id IN: objectIds]
+		if(!objList.isEmpty()){
+			for(Case cs: objList){
+				cs.Subject = 'Panther';
+				cs.Status = 'Chocolate';
+			}
+
+			update objList;
+			return objList;
+		}
+		else{
+			throw new Custom_Exception();
+		}
+	}
+}
+
+@IsTest
+public with sharing class No_SoC_Class_Test
+{
+	@TestSetup
+	private static void setupData(){
+		Case newCase = new Case(Subject = 'Hi', Status = 'New', Origin = 'Email');
+		insert newCase;
+	}
+
+	@IsTest
+	private static void updateCases_CaseListResults_IntegrationTest(){
+		Set<Id> caseIds = new Map<Id, SObject>([SELECT Id FROM Case]).keySet();
+		List<Case> updatedCases = new No_SoC_Class().updateCases(caseIds);
+		System.assertEquals('Panther', updatedCases[0].Subject, 'Case subject not updated');
+	}
+}
 
 ```
 
-```
-
-You can see above we did no mocking... it wasn't possible, we had no way of passing in fake/mock classes to this class at all. 
+You can see above we did no mocking... it wasn't possible, we had no way of passing in fake/mock classes to this class at all so we had to do an integration test where we create real data and update real data. This test will run considerably slower. 
 
 ***
 
