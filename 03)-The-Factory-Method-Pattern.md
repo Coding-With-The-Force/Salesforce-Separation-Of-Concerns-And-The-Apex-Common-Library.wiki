@@ -51,6 +51,9 @@ public with sharing class Task_Service_Impl implements Task_Service_Interface
         //This method calls the task creators for each object type
 	public void createTasks(Set<Id> recordIds)
 	{
+                //Using our Application class we are able to instantiate new instances of domain classes based on the recordIds we pass 
+                //the newInstance method.
+                //We cover the fflib_Application class and how it uses the factory pattern a ton more in the next section.
 		fflib_ISObjectDomain objectDomain = Application.domain.newInstance(recordIds);
 
 		if(objectDomain instanceof Task_Creator_Interface){
