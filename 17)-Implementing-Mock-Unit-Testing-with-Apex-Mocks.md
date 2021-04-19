@@ -87,10 +87,6 @@ There are a ton of classes, and a ton of methods in those classes, in the Apex M
 
 **_fflib_VerificationMode Class_** - 
 
----
-
-
- 
 
 ***
 
