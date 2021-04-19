@@ -80,7 +80,7 @@ public with sharing class SoC_Class_Test
 }
 ```
 
-If you take a look at the above SoC_Class class you can see that we are leveraging the concept of dependency injection to allow our SoC_Class_Test test class the ability to inject the mock classes during our unit test. This is the key difference. All of your class MUST LEVERAGE DEPENDENCY INJECTION to be able to incorporate unit test mocking into your codebase. Now let's take a look at how to do the same thing using the Apex Common Library and the fflib_Application class.
+If you take a look at the above SoC_Class class you can see that we are leveraging the concept of dependency injection to allow our SoC_Class_Test test class the ability to inject the mock classes during our unit test. This is the key difference. All of your classes MUST LEVERAGE DEPENDENCY INJECTION to be able to incorporate unit test mocking into your codebase. Now let's take a look at how to do the same thing using the Apex Common Library and the fflib_Application class.
 
 ---
 
@@ -275,7 +275,7 @@ There are a ton of classes, and a ton of methods in those classes, in the Apex M
 
 ### Example Apex Mocks Classes
 
-[Task_Service_Impl_Test](https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/blob/main/src/classes/Apex_Common_Abstract_Task_Factory_Pattern_Example/Task_Service_Impl_Test.cls)
+[Task_Service_Impl_Test](https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/blob/main/src/classes/Apex_Common_Abstract_Task_Factory_Pattern_Example/Task_Service_Impl_Test.cls) - Apex Mocks test class example that uses the Apex Common library.
 
 ***
 
