@@ -76,6 +76,7 @@ public with sharing class SoC_Class_Test
 		mocks.stopStubbing();
 
 		Test.startTest();
+		//Passing our mock classes into our private constructor
 		List<Case> updatedCases = new SoC_Class(mockDomain, mockSelector).updateCases(caseIds);
 		Test.stopTest();
 
