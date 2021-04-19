@@ -76,7 +76,7 @@ public with sharing class SoC_Class_Test
 		mocks.stopStubbing();
 
 		Test.startTest();
-		List<Case> updatedCases = new SoC_Class().updateCases(caseIds);
+		List<Case> updatedCases = new SoC_Class(mockDomain, mockSelector).updateCases(caseIds);
 		Test.stopTest();
 
 		System.assertEquals('Panther', updatedCases[0].Subject, 'Case subject not updated');
