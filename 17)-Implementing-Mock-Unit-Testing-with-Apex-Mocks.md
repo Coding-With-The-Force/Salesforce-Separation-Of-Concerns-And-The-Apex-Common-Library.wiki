@@ -46,7 +46,8 @@ public with sharing class SoC_Class
 		}
 	}
 }
-
+```
+```
 //Test class
 @IsTest
 public with sharing class SoC_Class_Test
@@ -78,7 +79,7 @@ public with sharing class SoC_Class_Test
 	}
 }
 ```
-
+---
 
 _**Using Apex Mocks with Apex Common Example**_
 
@@ -118,7 +119,8 @@ public with sharing class Application
 
 
 }
-
+```
+```
 //Class we're testing
 public with sharing class Task_Service_Impl implements Task_Service_Interface
 {
@@ -152,7 +154,8 @@ public with sharing class Task_Service_Impl implements Task_Service_Interface
 		}
 	}
 }
-
+```
+```
 public with sharing class Task_Service_Impl_Test
 {
 	@IsTest
