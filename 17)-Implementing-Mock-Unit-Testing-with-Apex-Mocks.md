@@ -15,14 +15,154 @@ While you don't have to use the Apex Common Library to use Apex Mocks, they are 
 _**Using Apex Mocks without Apex Common Example**_
 
 ```
+//Class we're testing
+public with sharing class SoC_Class
+{
+	private DomainClass domainLayerClass;
+	private SelectorClass selectorLayerClass;
 
+	public SoC_Class(){
+		//This is calling our private constructor below
+		this(new domainLayerClass(), new selectorLayerClass());
+	}
+
+	//THE MAJOR DIFFERENCE IS HERE! We're using a private constructor here so our test class can pass in dependencies we would
+	//like to mock in our unit tests
+	@TestVisible
+	private SoC_Class(DomainClass domainLayerClass, SelectorClass selectorLayerClass){
+		this.domainLayerClass = domainLayerClass;
+		this.selectorLayerClass = selectorLayerClass;
+	}
+
+	public List<Case> updateCases(Set<Id> objectIds){
+		//Because of our dependency injection in the private constructor above we can mock the results of these class calls.
+		List<Case> objList = selectorLayerClass.selectByIds(objectIds);
+		if(!objList.isEmpty()){
+			List<Case> objList = domainLayerClass.updateCases(objList);
+			return objList;
+		}
+		else{
+			throw new Custom_Exception();
+		}
+	}
+}
+
+//Test class
+@IsTest
+public with sharing class SoC_Class_Test
+{
+	@IsTest
+	private static void updateCases_OppListResults_UnitTest(){
+		Id mockCaseId = fflib_IDGenerator.generate(Case.SObjectType);
+		Set<Id> caseIds = new Set<Id>{mockCaseId};
+		List<Case> caseList = new List<Case>{new Case(Id = mockCaseId, Subject = 'Hi', Status = 'New', Origin = 'Email')};
+		List<Case> updatedCaseList = new List<Case>{new Case(Id = mockCaseId, Subject = 'Panther', Status = 'Chocolate', Origin = 'Email')};
+
+		fflib_ApexMocks mocks = new fflib_ApexMocks();
+		DomainClass mockDomain = (DomainClass) mocks.mock(DomainClass.class);
+		SelectorClass mockSelector = (SelectorClass) mocks.mock(SelectorClass.class);
+		mocks.startStubbing();
+		mocks.when(mockSelector.selectByIds(caseIds)).thenReturn(caseList);
+		mocks.when(mockDomain.updateCases(caseList)).thenReturn(updatedCaseList);
+		mocks.stopStubbing();
+
+		Test.startTest();
+		//THE MAJOR DIFFERENCE IS HERE! We are passing in our mock classes we created above to the private constructor that is only
+                //visible to tests to leverage dependency injection for mocking.
+		List<Case> updatedCases = new SoC_Class(mockDomain, mockSelector).updateCases(caseIds);
+		Test.stopTest();
+
+		System.assertEquals('Panther', updatedCases[0].Subject, 'Case subject not updated');
+		((Cases)mocks.verify(mockDomain, mocks.never().description('This method was called but it shouldn\'t have been'))).createOpportunities();
+		((Cases)mocks.verify(mockDomain)).updateCases(caseList);
+	}
+}
 ```
 
 
 _**Using Apex Mocks with Apex Common Example**_
 
 ```
+//Class we're testing
+public with sharing class Task_Service_Impl implements Task_Service_Interface
+{
+	public void createTasks(Set<Id> recordIds, Schema.SObjectType objectType)
+	{
+                //THE MAJOR DIFFERENCE IS HERE! Instead of using constructors to do dependency injection
+                //we are initializing our classes using the fflib_Application factory class. 
+		fflib_ISObjectDomain objectDomain = Application.domain.newInstance(recordIds);
+		fflib_ISObjectSelector objectSelector = Application.selector.newInstance(objectType);
+		fflib_ISObjectUnitOfWork unitOfWork = Application.UOW.newInstance();
+		List<SObject> objectsThatNeedTasks = new List<SObject>();
+		if(objectSelector instanceof  Task_Selector_Interface){
+			System.debug('Selector an instance of tsi');
+			Task_Selector_Interface taskFieldSelector = (Task_Selector_Interface)objectSelector;
+			objectsThatNeedTasks = taskFieldSelector.selectRecordsForTasks();
+		}
+		else{
+			System.debug('Selector not an instance of tsi');
+			objectsThatNeedTasks = objectSelector.selectSObjectsById(recordIds);
+		}
+		if(objectDomain instanceof Task_Creator_Interface){
+			System.debug('Domain an instance of tci');
+			Task_Creator_Interface taskCreator = (Task_Creator_Interface)objectDomain;
+			taskCreator.createTasks(objectsThatNeedTasks, unitOfWork);
+		}
+		try{
+			unitOfWork.commitWork();
+		}
+		catch(Exception e){
+			throw e;
+		}
+	}
+}
 
+public with sharing class Task_Service_Impl_Test
+{
+	@IsTest
+	private static void createTasks_CasesSuccess_UnitTest(){
+
+		Id mockCaseId = fflib_IDGenerator.generate(Case.SObjectType);
+
+		Set<Id> caseIds = new Set<Id>{mockCaseId};
+		List<Case> caseList = new List<Case>{new Case(Id = mockCaseId, Subject = 'Hi', Status = 'New', Origin = 'Email')};
+
+		fflib_ApexMocks mocks = new fflib_ApexMocks();
+		fflib_SObjectUnitOfWork mockUOW = (fflib_SObjectUnitOfWork) mocks.mock(fflib_SObjectUnitOfWork.class);
+		Cases mockCaseDomain = (Cases) mocks.mock(Cases.class);
+		Case_Selector mockCaseSelector = (Case_Selector) mocks.mock(Case_Selector.class);
+
+
+		mocks.startStubbing();
+		mocks.when(mockCaseSelector.sObjectType()).thenReturn(Case.SObjectType);
+		mocks.when(mockCaseSelector.selectSObjectsById(caseIds)).thenReturn(caseList);
+		mocks.when(mockCaseSelector.selectRecordsForTasks()).thenReturn(caseList);
+		mocks.when(mockCaseDomain.sObjectType()).thenReturn(Case.SObjectType);
+		((fflib_SObjectUnitOfWork)mocks.doThrowWhen(new DmlException(), mockUOW)).commitWork();
+		mocks.stopStubbing();
+
+		//THE MAJOR DIFFERENCE IS HERE! Instead of dependency injection we are using our
+                //the setMock method in the fflib_Application class to set our mock class for unit tests.
+		Application.UOW.setMock(mockUOW);
+		Application.domain.setMock(mockCaseDomain);
+		Application.selector.setMock(mockCaseSelector);
+
+
+		try{
+			Test.startTest();
+			Task_Service.createTasks(caseIds, Case.SObjectType);
+			Test.stopTest();
+		}
+		catch(Exception e){
+			System.assert(e instanceof DmlException);
+		}
+
+
+		((Cases)mocks.verify(mockCaseDomain, mocks.never().description('This method was called but it shouldn\'t have 
+                 been'))).handleAfterInsert();
+		((Cases)mocks.verify(mockCaseDomain)).createTasks(caseList, mockUOW);
+	}
+}
 ```
 
 ***
