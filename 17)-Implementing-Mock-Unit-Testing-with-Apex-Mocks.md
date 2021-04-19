@@ -29,6 +29,69 @@ _**Using Apex Mocks with Apex Common Example**_
 
 ### Apex Mocks Class and Method Cheat Sheet
 
+There are a ton of classes, and a ton of methods in those classes, in the Apex Mocks library. I'm going to highlight the most frequently used methods in each class and how and when to leverage them. There are more methods in these classes, but if you end up needing them you'll have to do the research for yourself (unless I end up updating this someday... or someone else adds them out of the kindness of their heart).
+
+**_fflib_Answer Class_** - 
+
+---
+**_fflib_AnyOrder Class_** - No need to use this, around for backwards compatibility purposes I believe.
+
+---
+**_fflib_ApexMocks Class_** - 
+
+---
+**_fflib_ApexMocksUtils Class_** - 
+
+---
+
+**_fflib_ArgumentCaptor Class_** - 
+
+---
+
+**_fflib_IDGenerator Class_** - 
+
+---
+
+**_fflib_InOrder Class_** - 
+
+---
+
+**_fflib_InvocationOnMock Class_** - 
+
+---
+
+**_fflib_Match Class_** - 
+
+---
+
+**_fflib_MatcherDefinitions Class_** -
+
+---
+
+**_fflib_MethodCountRecorder Class_** - 
+
+---
+
+**_fflib_MethodReturnValue Class_** - 
+
+---
+
+**_fflib_MethodReturnValueRecorder Class_** - 
+
+---
+
+**_fflib_System Class_** - 
+
+
+---
+
+**_fflib_VerificationMode Class_** - 
+
+---
+
+
+ 
+
 ***
 
 ### Example Apex Mocks Classes
