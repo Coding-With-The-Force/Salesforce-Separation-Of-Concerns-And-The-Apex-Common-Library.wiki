@@ -79,6 +79,9 @@ public with sharing class SoC_Class_Test
 	}
 }
 ```
+
+If you take a look at the above SoC_Class class you can see that we are leveraging the concept of dependency injection to allow our SoC_Class_Test test class the ability to inject the mock classes during our unit test. This is the key difference. All of your class MUST LEVERAGE DEPENDENCY INJECTION to be able to incorporate unit test mocking into your codebase. Now let's take a look at how to do the same thing using the Apex Common Library and the fflib_Application class.
+
 ---
 
 _**Using Apex Mocks with Apex Common Example**_
@@ -203,6 +206,7 @@ public with sharing class Task_Service_Impl_Test
 	}
 }
 ```
+As you can see, in this example we no longer leverage dependency injection to get our mock unit tests up and running. Instead we use the setMock method available on all of the inner factory classes in <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/04)-The-fflib_Application-Class" target="_blank">the fflib_Application class</a> to setup our mock class for our unit test. It makes things a bit easier in the long run.
 
 ***
 
