@@ -214,61 +214,63 @@ As you can see, in this example we no longer leverage dependency injection to ge
 
 There are a ton of classes, and a ton of methods in those classes, in the Apex Mocks library. I'm going to highlight the most frequently used methods in each class and how and when to leverage them. There are more methods in these classes, but if you end up needing them you'll have to do the research for yourself (unless I end up updating this someday... or someone else adds them out of the kindness of their heart).
 
-**_fflib_Answer Class_** - 
+**_[fflib_Answer Class](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_Answer.cls)_** - 
 
 ---
-**_fflib_AnyOrder Class_** - No need to use this, around for backwards compatibility purposes I believe.
+**_[fflib_AnyOrder Class](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_AnyOrder.cls)_** - No need to use this, around for backwards compatibility purposes I believe.
 
 ---
-**_fflib_ApexMocks Class_** - 
+**_[fflib_ApexMocks Class](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_ApexMocks.cls)_** - This class is the heart and soul of the ApexMocks Library. You use this class to initialize your create your stub/mock/fake instances of your classes in your unit tests. Every single test class should utilize this class if nothing else.
 
 ---
-**_fflib_ApexMocksUtils Class_** - 
-
----
-
-**_fflib_ArgumentCaptor Class_** - 
+**_[fflib_ApexMocksUtils Class](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_ApexMocksUtils.cls)_** - 
 
 ---
 
-**_fflib_IDGenerator Class_** - 
+**_[fflib_ArgumentCaptor Class](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_ArgumentCaptor.cls)_** - 
 
 ---
 
-**_fflib_InOrder Class_** - 
+**_[fflib_IDGenerator Class](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_IDGenerator.cls)_** - You can use this class to generate fake ids for the mock records you are going to work with. This prevents you from having to do DML to get an id setup.  
+
+_[generate(Schema.SObjectType sobjectType)](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_IDGenerator.cls#L34)_ - Pass in an SObject type to this method to get a fake object id returned to you.
 
 ---
 
-**_fflib_InvocationOnMock Class_** - 
+**_[fflib_InOrder Class](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_InOrder.cls)_** - 
 
 ---
 
-**_fflib_Match Class_** - 
+**_[fflib_InvocationOnMock Class](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_InvocationOnMock.cls)_** - 
 
 ---
 
-**_fflib_MatcherDefinitions Class_** -
+**_[fflib_Match Class](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_Match.cls)_** - 
 
 ---
 
-**_fflib_MethodCountRecorder Class_** - 
+**_[fflib_MatcherDefinitions Class](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_MatcherDefinitions.cls)_** -
 
 ---
 
-**_fflib_MethodReturnValue Class_** - 
+**_[fflib_MethodCountRecorder Class](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_MethodCountRecorder.cls)_** - 
 
 ---
 
-**_fflib_MethodReturnValueRecorder Class_** - 
+**_[fflib_MethodReturnValue Class](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_MethodReturnValue.cls)_** - 
 
 ---
 
-**_fflib_System Class_** - 
+**_[fflib_MethodReturnValueRecorder Class](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_MethodReturnValueRecorder.cls)_** - 
+
+---
+
+**_[fflib_System Class](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_System.cls)_** - 
 
 
 ---
 
-**_fflib_VerificationMode Class_** - 
+**_[fflib_VerificationMode Class](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_VerificationMode.cls)_** - 
 
 
 ***
