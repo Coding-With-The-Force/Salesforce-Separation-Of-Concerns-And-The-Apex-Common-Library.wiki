@@ -204,7 +204,7 @@ While there are many other methods within the [fflib_SObjectSelector class](http
 
 ***
 
-### The fflib_SObjectSelector Class methods Cheat Sheet
+### The fflib_QueryFactory Class methods Cheat Sheet
 
 1) **_[assertIsAccessible()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_QueryFactory.cls#L174)_** - This method checks to see if the running user can actually read to object this selector was built for.
 
