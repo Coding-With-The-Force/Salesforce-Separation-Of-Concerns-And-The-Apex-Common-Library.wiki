@@ -215,7 +215,7 @@ public with sharing class SomeClass{
 ---
 4) **_[newInstance(List &lt;SObjectType> objectTypes, fflib_SObjectUnitOfWork.IDML dml)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_Application.cls#L104)_** - This creates a new instance of the unit of work and overwrites the SObject type list passed in the constructor so you can have a custom order if you need it and a new IDML implementation to do custom DML work not inherently supported by the [fflib_SObjectUnitOfWork class](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectUnitOfWork.cls). More info on the [IDML interface here](https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/06)-The-fflib_SObjectUnitOfWork-Class)
 
-_**newInstance(newInstance(List&lt;SObjectType> objectTypes, fflib_SObjectUnitOfWork.IDML dml) Example Method Call**_
+_**newInstance(List&lt;SObjectType> objectTypes, fflib_SObjectUnitOfWork.IDML dml) Example Method Call**_
 ```
 public with sharing class Application
 {
