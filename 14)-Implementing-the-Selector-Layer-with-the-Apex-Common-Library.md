@@ -193,9 +193,9 @@ While there are many other methods within the [fflib_SObjectSelector class](http
 
 1) _**[getSObjectName()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectSelector.cls#L286)**_ - Returns the name of the object that your select was built for.
 
-2) _**[selectSObjectsById(Set<Id> idSet)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectSelector.cls#L299)**_ - Returns a query that selects all the records in your id set. It constructs a query based on the fields you declare in your selector class's getSObjectFieldsList method and orders them by whatever is represented in the [m_orderBy variable](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectSelector.cls#L65).
+2) _**[selectSObjectsById(Set&lt;Id> idSet)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectSelector.cls#L299)**_ - Returns a query that selects all the records in your id set. It constructs a query based on the fields you declare in your selector class's getSObjectFieldsList method and orders them by whatever is represented in the [m_orderBy variable](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectSelector.cls#L65).
 
-3) **_[queryLocatorById(Set<Id> idSet)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectSelector.cls#L312)_** - This method is basically the same as the selectSObjectsById method except that it returns a query locator instead. This should be leveraged for batch classes that need query locators.
+3) **_[queryLocatorById(Set&lt;Id> idSet)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectSelector.cls#L312)_** - This method is basically the same as the selectSObjectsById method except that it returns a query locator instead. This should be leveraged for batch classes that need query locators.
 
 4) **_[newQueryFactory](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectSelector.cls#L350)_** - This method returns a new instance of the fflib_QueryFactory class and uses your selector classes fields listed in the getSObjectFieldsList method and orders them by whatever you set the default orderby to in your selector class.
 
@@ -205,6 +205,8 @@ While there are many other methods within the [fflib_SObjectSelector class](http
 ***
 
 ### The fflib_QueryFactory Class methods Cheat Sheet
+
+While there are many other methods within the [fflib_QueryFactory class](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_QueryFactory.cls) below are the methods most commonly utilized in implementations.
 
 1) **_[assertIsAccessible()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_QueryFactory.cls#L174)_** - This method checks to see if the running user can actually read to object this selector was built for.
 
