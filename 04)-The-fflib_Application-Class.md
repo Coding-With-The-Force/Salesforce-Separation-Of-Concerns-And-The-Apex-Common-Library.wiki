@@ -185,9 +185,9 @@ public with sharing class SomeClass{
 }
 ```
 ---
-3) **_[newInstance(List<SObjectType> objectTypes)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_Application.cls#L88)_** - This creates a new instance of the unit of work and overwrites the SObject type list passed in the constructor so you can have a custom order if you need it.
+3) **_[newInstance(List	&lt;SObjectType> objectTypes)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_Application.cls#L88)_** - This creates a new instance of the unit of work and overwrites the SObject type list passed in the constructor so you can have a custom order if you need it.
 
-_**newInstance(List<SObjectType> objectTypes) Example Method Call**_
+_**newInstance(List &lt;SObjectType> objectTypes) Example Method Call**_
 ```
 public with sharing class Application
 {
@@ -213,9 +213,9 @@ public with sharing class SomeClass{
 }
 ```
 ---
-4) **_[newInstance(List<SObjectType> objectTypes, fflib_SObjectUnitOfWork.IDML dml)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_Application.cls#L104)_** - This creates a new instance of the unit of work and overwrites the SObject type list passed in the constructor so you can have a custom order if you need it and a new IDML implementation to do custom DML work not inherently supported by the [fflib_SObjectUnitOfWork class](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectUnitOfWork.cls). More info on the [IDML interface here](https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/06)-The-fflib_SObjectUnitOfWork-Class)
+4) **_[newInstance(List &lt;SObjectType> objectTypes, fflib_SObjectUnitOfWork.IDML dml)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_Application.cls#L104)_** - This creates a new instance of the unit of work and overwrites the SObject type list passed in the constructor so you can have a custom order if you need it and a new IDML implementation to do custom DML work not inherently supported by the [fflib_SObjectUnitOfWork class](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectUnitOfWork.cls). More info on the [IDML interface here](https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/06)-The-fflib_SObjectUnitOfWork-Class)
 
-_**newInstance(newInstance(List<SObjectType> objectTypes, fflib_SObjectUnitOfWork.IDML dml) Example Method Call**_
+_**newInstance(newInstance(List&lt;SObjectType> objectTypes, fflib_SObjectUnitOfWork.IDML dml) Example Method Call**_
 ```
 public with sharing class Application
 {
@@ -321,9 +321,9 @@ Application.selector.newInstance(Case.SObjectType);
 
 ---
 
-2) _**[selectById(Set<Id> recordIds)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_Application.cls#L221)**_ - This method, based on the ids you pass will automatically call your registered selector layer class for the set of ids object type. It will then call the selectSObjectById method that all Selector classes must implement and return a list of sObjects to you.
+2) _**[selectById(Set&lt;Id> recordIds)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_Application.cls#L221)**_ - This method, based on the ids you pass will automatically call your registered selector layer class for the set of ids object type. It will then call the selectSObjectById method that all Selector classes must implement and return a list of sObjects to you.
 
-_**selectById(Set<Id> recordIds) Example method call:**_
+_**selectById(Set&lt;Id> recordIds) Example method call:**_
 
 ```
 //This is using the selector variable above that we would've created in our Application class
@@ -332,9 +332,9 @@ Application.selector.selectById(accountIdSet);
 
 ---
 
-3) _**[selectByRelationship(List<SObject> relatedRecords, SObjectField relationshipField)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_Application.cls#L249)**_ - This method, based on the relatedRecords and the relationship field passed to it will generate a selector layer class for the object type in the relationship field. So say you were querying the Contact object and you wanted an Account Selector class, you could call this method it, pass the list of contacts you queried for and the AccountId field to have an Account Selector returned to you (pending that selector was configured in the Application show above in this wiki article).
+3) _**[selectByRelationship(List&lt;SObject> relatedRecords, SObjectField relationshipField)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_Application.cls#L249)**_ - This method, based on the relatedRecords and the relationship field passed to it will generate a selector layer class for the object type in the relationship field. So say you were querying the Contact object and you wanted an Account Selector class, you could call this method it, pass the list of contacts you queried for and the AccountId field to have an Account Selector returned to you (pending that selector was configured in the Application show above in this wiki article).
 
-_**selectByRelationship(List<SObject> relatedRecords, SObjectField relationshipField) Example method call:**_
+_**selectByRelationship(List&lt;SObject> relatedRecords, SObjectField relationshipField) Example method call:**_
 
 ```
 //This is using the selector variable above that we would've created in our Application class
@@ -362,9 +362,9 @@ public static final fflib_Application.DomainFactory domain =
 
 After creating this domain variable above ^ in your Application class [example here](https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/blob/main/src/classes/Apex_Common_Abstract_Task_Factory_Pattern_Example/Application.cls) there are three important methods you can leverage to generate a new domain class instance:
 
-1) _**[newInstance(Set<Id> recordIds)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_Application.cls#L304)**_ - This method creates a new instance of your domain class based off the object type in the set of ids you pass it.
+1) _**[newInstance(Set&lt;Id> recordIds)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_Application.cls#L304)**_ - This method creates a new instance of your domain class based off the object type in the set of ids you pass it.
 
-_**newInstance(Set<Id> recordIds) Example method call:**_
+_**newInstance(Set&lt;Id> recordIds) Example method call:**_
 
 ```
 Application.domain.newInstance(accountIdSet);
@@ -373,9 +373,9 @@ Application.domain.newInstance(accountIdSet);
 
 ---
 
-2) _**[newInstance(List<SObject> records)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_Application.cls#L318)**_ - This method creates a new instance of your domain class based off the object type in the list of records you pass it.
+2) _**[newInstance(List&lt;SObject> records)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_Application.cls#L318)**_ - This method creates a new instance of your domain class based off the object type in the list of records you pass it.
 
-_**newInstance(List<SObject> records) Example method call:**_
+_**newInstance(List&lt;SObject> records) Example method call:**_
 
 ```
 Application.domain.newInstance(accountList);
@@ -384,9 +384,9 @@ Application.domain.newInstance(accountList);
 
 ---
 
-3) _**[newInstance(List<SObject> records, SObjectType domainSObjectType)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_Application.cls#L350)**_ - This method will create a newInstance of the domain class based on the object type and record list passed to it.
+3) _**[newInstance(List&lt;SObject> records, SObjectType domainSObjectType)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_Application.cls#L350)**_ - This method will create a newInstance of the domain class based on the object type and record list passed to it.
 
-_**newInstance(List<SObject> records, SObjectType domainSObjectType) Example method call:**_
+_**newInstance(List&lt;SObject> records, SObjectType domainSObjectType) Example method call:**_
 
 ```
 Application.domain.newInstance(accountList, Account.SObjectType);
