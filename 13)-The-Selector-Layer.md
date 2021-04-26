@@ -38,8 +38,6 @@ public List<sObject> selectByAccountId(Set<Id> accountIds)
 public Database.QueryLocator selectByLastModifiedDate(Date dateToFilterOn)
 ```
 
-**__**
-
 ***
 
 ### Selector Layer Security
