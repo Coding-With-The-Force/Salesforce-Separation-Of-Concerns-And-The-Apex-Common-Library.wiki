@@ -8,7 +8,7 @@ There is NO FRAMEWORK that can be made for service layer classes. This is a busi
 
 ### The Service Interface
 
-For every service layer class you create you will create an interface that your service layer implementation class will implement (more on that below). This interface will have every method in your class represented in it. An example of a service interface is below. Some people like to prefix their interfaces with the letter I (example: ICaseService), however I prefer to postfix it with _I or _Interface as it's a bit clearer in my opinion.
+For every service layer class you create you will create an interface (or potentially a virtual class you can extend) that your service layer implementation class will implement (more on that below). This interface will have every method in your class represented in it. An example of a service interface is below. Some people like to prefix their interfaces with the letter I (example: ICaseService), however I prefer to postfix it with _I or _Interface as it's a bit clearer in my opinion.
 
 This methods in this interface should represent all of the public methods you plan to create for this service class. Private methods should not be represented here.
 
