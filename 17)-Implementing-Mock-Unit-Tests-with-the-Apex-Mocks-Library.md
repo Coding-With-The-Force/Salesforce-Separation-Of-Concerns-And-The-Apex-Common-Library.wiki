@@ -214,7 +214,7 @@ As you can see, in this example we no longer leverage dependency injection to ge
 
 There are a ton of classes, and a ton of methods in those classes, in the Apex Mocks library. I'm going to highlight the most frequently used methods in each class and how and when to leverage them. There are more methods in these classes, but if you end up needing them you'll have to do the research for yourself (unless I end up updating this someday... or someone else adds them out of the kindness of their heart).
 
-**_[fflib_Answer Class](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_Answer.cls)_** - 
+**_[fflib_Answer Interface](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_Answer.cls)_** - This interface is used to build a class that will allow you to fake multiple events in a method (more or less). It allows you to use the thenAnswer(fflib_Answer myAnswer) method in the ApexMocks class.
 
 ---
 **_[fflib_AnyOrder Class](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_AnyOrder.cls)_** - No need to use this, around for backwards compatibility purposes I believe.
