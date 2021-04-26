@@ -125,7 +125,7 @@ Builder classes are typically service classes of some sort, maybe you create som
 
 ***
 
-### Where is it used in the Apex Common Library
+### Where is it used in the Apex Common Library?
 
 This design pattern is leveraged heavily by the [fflib_QueryFactory](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_QueryFactory.cls) class in the Apex Common Library. It allows us to build complex SOQL queries by building them step by step.
 
