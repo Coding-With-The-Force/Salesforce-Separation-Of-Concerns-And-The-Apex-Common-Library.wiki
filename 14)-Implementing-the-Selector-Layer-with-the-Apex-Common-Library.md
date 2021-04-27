@@ -9,6 +9,8 @@ Every Selector layer class you create should at least implement the following me
 //It should also always extend the fflib_SObjectSelector so it can inherit that classes methods and functionality.
 public inherited sharing class Contact_Selector extends fflib_SObjectSelector
 {
+        //This constructor is COMPLETELY OPTIONAL!! YOU DO NOT NEED IT! But I wanted to show the default parameters you can change
+        //via the constructor if you want to change them.
 	public Contact_Selector(){
                 /*This is calling the fflib_SObjectSelector classes constructor and setting the following booleans:
                   1) If the selector queries should use field sets
