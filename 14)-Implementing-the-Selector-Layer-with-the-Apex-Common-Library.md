@@ -162,13 +162,11 @@ public List<Case> innerQueryExample(){
     //Querying for our data and returning it.
     return (List<Case>) Database.query(caseQueryFactory.toSOQL());
 }
+```
 
 For more information on the [QueryFactory method you can take a look at the code here](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectSelector.cls#L367)
 
 For more information on the [addQueryFactorySubselect method you can take a look at the code here](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectSelector.cls)
-
-
-```
 
 ***
 
