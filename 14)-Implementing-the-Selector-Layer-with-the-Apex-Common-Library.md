@@ -195,13 +195,21 @@ While there are many other methods within the [fflib_SObjectSelector class](http
 
 1) _**[getSObjectName()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectSelector.cls#L286)**_ - Returns the name of the object that your select was built for.
 
-2) _**[selectSObjectsById(Set&lt;Id> idSet)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectSelector.cls#L299)**_ - Returns a query that selects all the records in your id set. It constructs a query based on the fields you declare in your selector class's getSObjectFieldsList method and orders them by whatever is represented in the [m_orderBy variable](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectSelector.cls#L65).
+2) _**[enforceFLS()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectSelector.cls#L183)**_ - Turns on field level security for your queries you perform in your selector class.
 
-3) **_[queryLocatorById(Set&lt;Id> idSet)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectSelector.cls#L312)_** - This method is basically the same as the selectSObjectsById method except that it returns a query locator instead. This should be leveraged for batch classes that need query locators.
+3) _**[includeFieldSetFields()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectSelector.cls#L192)**_ - Turns on the ability to use field sets to select fields in your selector class.
 
-4) **_[newQueryFactory](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectSelector.cls#L350)_** - This method returns a new instance of the fflib_QueryFactory class and uses your selector classes fields listed in the getSObjectFieldsList method and orders them by whatever you set the default orderby to in your selector class.
+4) _**[ignoreCRUD()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectSelector.cls#L202)**_ - Turns off the CRUD (Create Read Update Delete) checks to make sure a user has CRUD access to an object before performing a query.
 
-5) **_[addQueryFactorySubselect(fflib_QueryFactory parentQueryFactory)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectSelector.cls#L393)_** - This method basically just creates a subselect query (an inner query) for the "parentQueryFactory" and then returns the parent query with a subselect query that represents the query for your objects selector class (more info on how this method works in the sub-select query section in this wiki article).
+5) _**[unsortedSelectFields()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectSelector.cls#L192)**_ - Turns of sorting the selected fields for the query. THIS DOES NOT TURN OFF SORTING! This just means in the select statement of your query, the fields will not be selected in alphabetical order.
+
+6) _**[selectSObjectsById(Set&lt;Id> idSet)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectSelector.cls#L299)**_ - Returns a query that selects all the records in your id set. It constructs a query based on the fields you declare in your selector class's getSObjectFieldsList method and orders them by whatever is represented in the [m_orderBy variable](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectSelector.cls#L65).
+
+7) **_[queryLocatorById(Set&lt;Id> idSet)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectSelector.cls#L312)_** - This method is basically the same as the selectSObjectsById method except that it returns a query locator instead. This should be leveraged for batch classes that need query locators.
+
+8) **_[newQueryFactory](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectSelector.cls#L350)_** - This method returns a new instance of the fflib_QueryFactory class and uses your selector classes fields listed in the getSObjectFieldsList method and orders them by whatever you set the default orderby to in your selector class.
+
+9) **_[addQueryFactorySubselect(fflib_QueryFactory parentQueryFactory)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectSelector.cls#L393)_** - This method basically just creates a subselect query (an inner query) for the "parentQueryFactory" and then returns the parent query with a subselect query that represents the query for your objects selector class (more info on how this method works in the sub-select query section in this wiki article).
 
 
 ***
@@ -228,13 +236,23 @@ While there are many other methods within the [fflib_QueryFactory class](https:/
 
 9) _**[setOffset(Integer offsetCount)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_QueryFactory.cls#L324)**_ - Sets an offset for your query.
 
-10) **_[addOrdering(Ordering o)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_QueryFactory.cls#L337)_** - Sets up an ORDER BY clause for your query. You need to build an [fflib_QueryFactory.Ordering object](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_QueryFactory.cls#L710) to pass to this method. There are a ton of ordering method permutations in this class, so definitely check them all out.
+10) **_[addOrdering(String fieldName, SortOrder direction, Boolean nullsLast)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_QueryFactory.cls#L512)_** - Add to the default ORDER BY clause for your query with the parameters you pass in.
 
-11) **_[subselectQuery(String relationshipName)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_QueryFactory.cls#L394)_** - Sets up a subquery for the query. You need to pass in a string representation of the relationship fields developer name to this method.  
+11) **_[addOrdering(String fieldName, SortOrder direction)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_QueryFactory.cls#L459)_** - Add to the default ORDER BY clause for your query with the parameters you pass in.
 
-12) **_[toSOQL()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_QueryFactory.cls#L641)_** - Takes the fflib_QueryFactory you've just built and turns it into an actual string representation of the query that you can use in a Database.query() call.
+12) **_[addOrdering(Ordering o)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_QueryFactory.cls#L337)_** - Add to the default ORDER BY clause for your query. You need to build an [fflib_QueryFactory.Ordering object](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_QueryFactory.cls#L710) to pass to this method. There are a ton of ordering method permutations in this class, so definitely check them all out.
 
-13) **_[deepClone()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_QueryFactory.cls#L686)_** - Creates a clone of your fflib_QueryBuilder query in case you'd like an easy way to generate another permutation of this query without rebuilding the whole thing.
+13) **_[setOrdering(String fieldName, SortOrder direction, Boolean nullsLast)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_QueryFactory.cls#L586)_** - replaces the default ORDER BY clause for your query with the new orderby parameters that you pass it.
+
+14) **_[setOrdering(String fieldName, SortOrder direction)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_QueryFactory.cls#L617)_** - replaces the default ORDER BY clause for your query with the new orderby parameters that you pass it.
+
+15) **_[setOrdering(Ordering o)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_QueryFactory.cls#L345)_** - replaces the default ORDER BY clause for your query with the new orderby that you pass it. You need to build an [fflib_QueryFactory.Ordering object](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_QueryFactory.cls#L710) to pass to this method. There are a ton of ordering method permutations in this class, so definitely check them all out.
+
+16) **_[subselectQuery(String relationshipName)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_QueryFactory.cls#L394)_** - Sets up a subquery for the query. You need to pass in a string representation of the relationship fields developer name to this method.  
+
+17) **_[toSOQL()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_QueryFactory.cls#L641)_** - Takes the fflib_QueryFactory you've just built and turns it into an actual string representation of the query that you can use in a Database.query() call.
+
+18) **_[deepClone()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_QueryFactory.cls#L686)_** - Creates a clone of your fflib_QueryBuilder query in case you'd like an easy way to generate another permutation of this query without rebuilding the whole thing.
 
 ***
 
