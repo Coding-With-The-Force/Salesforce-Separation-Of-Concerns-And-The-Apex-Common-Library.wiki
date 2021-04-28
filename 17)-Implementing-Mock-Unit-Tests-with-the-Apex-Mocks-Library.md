@@ -246,14 +246,47 @@ Test.stopTest();
 On the very last line of the above code we are using the verify method to ensure that the createTasks method in the Cases class was called exactly one time with the caseList and mockUOW values passed to it. You might be looking at this and thinking, "But why Matt? Why would I actually care to this?". The answer is pretty simple. Even though your code in those classes isn't running, you still want to (really need to) verify that your code still decided to call it (or not call it), that you code didn't call the method more times than you were anticipating, etc. Remember, the major purpose of a unit test is to test that the logic in your class is working how you anticipate it to. Verifying that methods were called correctly is extremely important. If your class calls the wrong methods at the wrong time, super ultra terrible consequences could end up taking place.
 
 ***
-### How to verify your mock data was altered by your class when it was sent to a mocked class (Matchers)
+### How to verify your data was altered by your class when it was sent to a mocked class (Matchers)
 
-Whoooo that's a long title, lol. Here's the dealio, sometimes you need to mock fake data to pass to your class you are testing and half the time that mocked data will get altered by the class you are truly testing (the one class we aren't mocking) and then sent in to another mocked classes method to be further processed. Chances are you'd like to verify that data was altered prior to sending it to your mocked classes method. Never fear my good ole pals, the [fflib_Match class](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_Match.cls) is here to help you do just that! Let's take a look at how we can use matchers to identify what exactly was passed into our mocked class's methods!
-
-```
-
+Whoooo that's a long title, lol. Here's the dealio, at least half the time the data you pass into the class you are actually testing (the one class we aren't mocking) it will altered and then sent in to another mocked class's method to be further processed. Chances are you'd like to verify that data was altered prior to sending it to your mocked classes method. Never fear my good ole pals, the [fflib_Match class](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_Match.cls) is here to help you do just that! Let's take a look at how we can use matchers to identify what exactly was passed into our mocked class's methods!
 
 ```
+Id mockCaseId = fflib_IDGenerator.generate(Case.SObjectType);
+List<Case> caseList = new List<Case>{new Case(
+                                     Id = mockCaseId, 
+                                     Subject = 'Hi', 
+                                     Status = 'New', 
+                                     Origin = 'Email')};
+
+fflib_ApexMocks mocks = new fflib_ApexMocks();
+fflib_SObjectUnitOfWork mockUOW = (fflib_SObjectUnitOfWork) mocks.mock(fflib_SObjectUnitOfWork.class);
+Application.UOW.setMock(mockUOW);
+
+Test.startTest();
+//Calling the method we're actually testing (this is a real method call). IN THIS METHOD WE ARE CHANGING THE CASE SUBJECTS FROM 'Hi' to 'Bye'
+new Cases().changeSubject(caseList);
+Test.stopTest();
+
+//Here we are using the fflib_Match class to create a new sobject to match against to verify the subject field was actually changed in the above method //call.
+List<Case> caseMatchingList = (List<Case>)fflib_Match.sObjectsWith(new List<Map<Schema.SObjectField, Object>>{new Map<SObjectField, Object>{
+				Case.Id => mockCaseId,
+				Case.Subject => 'Bye',
+				Case.Status => 'New',
+				Case.Origin => 'Email'}
+});
+
+//Here we are verifying that our unit of works registerDirty method was indeed called with the updated data we expected by using a matcher. This should //return true pending your code actually did update the cases prior to calling this method as you intended. 
+((fflib_ISObjectUnitOfWork)mocks.verify(mockUOW)).registerDirty(caseMatchingList);
+
+//This also works (confusing right)... but it proves a lot less, it simply proves your method was called with that list of cases, but it doesn't prove it //updated those cases prior to calling it.
+((fflib_ISObjectUnitOfWork)mocks.verify(mockUOW,1)).registerDirty(caseList);
+```
+
+Alright alright alright, you might be looking at this and being like, "But bruh why make a matcher at all to get this done? Why not just keep it simple and make another list of cases to represent the changes". Fair enough question hombre, here's the simple answer... it's not gonna work, trust me, lol. Basically ApexMocks needs a way to internally check these events actually occurred and that matcher we setup is the key to doing that. If you wanna dive deep into how it works feel free, but that is a whole different subject we're not gonna get into the weeds of. 
+
+So we can see, I think, that this is extremely useful in terms of verifying our logic occurred in the right order and updated our data as anticipated before calling the method in one of our mocked classes. Pretty cool, makes our unit testing that much more accurate.
+
+There are a ton more methods in the fflib_Match class that you can leverage to do virtually whatever you can think of, there's a list of those near the bottom of this page. Definitely check them out.
 
 ***
 
