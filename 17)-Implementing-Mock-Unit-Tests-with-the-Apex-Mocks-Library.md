@@ -210,7 +210,7 @@ As you can see, in this example we no longer leverage dependency injection to ge
 
 ***
 
-### How to verify the class you're actually testing appropriately called your mock classes
+### How to verify the class you're actually testing appropriately called your mock class methods
 
 If you've never done mocking before this might seem super weird, instead of using asserts, we need another way to verify that our code functioned as anticipated with our fake classes and return values. So what exactly do you verify/assert in your test? What we're gonna end up doing is verify that we did indeed call the fake methods with the parameters we anticipated (or that we didn't call them at all). So let's take a look at how to use the [verify method in the fflib_ApexMocks class](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_ApexMocks.cls#L121) to verify a method we intended to call, did indeed get called:
 
