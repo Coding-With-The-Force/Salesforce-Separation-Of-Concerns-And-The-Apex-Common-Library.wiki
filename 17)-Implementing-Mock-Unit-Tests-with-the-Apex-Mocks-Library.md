@@ -10,7 +10,7 @@ To make this super simple, Apex Mocks is an excellent framework that allows you 
 
 ### Do you have to use the Apex Common Library to use Apex Mocks?
 
-While you don't have to use the Apex Common Library to use Apex Mocks, they are built to work extremely well together. Without the use of the Apex Common Library you will need to ensure that all of your classes utilize [dependency injection](https://en.wikipedia.org/wiki/Dependency_injection). While this isn't a massive feat, it's something you have to be cognizant of. If you decide to use the Apex Common library and leverage the <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/04)-The-fflib_Application-Class" target="_blank">the fflib_Application class factory</a> you can leverage the [setMock methods](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_Application.cls#L114) to avoid needing to setup all your classes using dependency injection. It's pretty convenient and the whole situation a bit easier. We'll take a look at both methods below: 
+While you don't have to use the Apex Common Library to use Apex Mocks, they are built to work extremely well together. Without the use of the Apex Common Library you will need to ensure that all of your classes utilize [dependency injection](https://en.wikipedia.org/wiki/Dependency_injection). While this isn't a massive feat, it's something you have to be cognizant of. If you decide to use the Apex Common library and leverage the <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/04)-The-fflib_Application-Class" target="_blank">the fflib_Application class factory</a> you can leverage the [setMock methods](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_Application.cls#L114) to avoid needing to setup all your classes using dependency injection. It's pretty convenient and makes the whole situation a bit easier. We'll take a look at both methods below: 
 
 _**Using Apex Mocks without Apex Common Example**_
 
@@ -207,6 +207,53 @@ public with sharing class Task_Service_Impl_Test
 }
 ```
 As you can see, in this example we no longer leverage dependency injection to get our mock unit tests up and running. Instead we use the setMock method available on all of the inner factory classes in <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/04)-The-fflib_Application-Class" target="_blank">the fflib_Application class</a> to setup our mock class for our unit test. It makes things a bit easier in the long run.
+
+***
+
+### How to verify the class you're actually testing appropriately called your mock classes
+
+If you've never done mocking before this might seem super weird, instead of using asserts, we need another way to verify that our code functioned as anticipated with our fake classes and return values. So what exactly do you verify/assert in your test? What we're gonna end up doing is verify that we did indeed call the fake methods with the parameters we anticipated (or that we didn't call them at all). So let's take a look at how to use the [verify method in the fflib_ApexMocks class](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_ApexMocks.cls#L121) to verify a method we intended to call, did indeed get called:
+
+```
+Id mockCaseId = fflib_IDGenerator.generate(Case.SObjectType);
+//Creating a set of ids that we pass to our methods.
+Set<Id> caseIds = new Set<Id>{mockCaseId};
+//Creating the list of cases we'll return from our selector method
+List<Case> caseList = new List<Case>{new Case(Id = mockCaseId, Subject = 'Hi', Status = 'New', Origin = 'Email')};
+
+//Creating our mock class representations by using the ApexMocks class's mock method
+//and passing it the appropriate class type.
+fflib_ApexMocks mocks = new fflib_ApexMocks();
+fflib_SObjectUnitOfWork mockUOW = (fflib_SObjectUnitOfWork) mocks.mock(fflib_SObjectUnitOfWork.class);
+Cases mockCaseDomain = (Cases) mocks.mock(Cases.class);
+
+mocks.startStubbing();
+mocks.when(mockCaseDomain.sObjectType()).thenReturn(Case.SObjectType);
+mocks.stopStubbing();
+
+Application.UOW.setMock(mockUOW);
+Application.domain.setMock(mockCaseDomain);
+
+Test.startTest();
+//Calling the method we're actually testing (this is a real method call)
+Task_Service.createTasks(caseIds, Case.SObjectType);
+Test.stopTest();
+
+//THIS IS IT!!! HERE IS WHERE WE ARE VERIFYING THAT WE ARE CALLING THE CASE DOMAIN CREATE TASKS CLASS ONCE!!!
+((Cases)mocks.verify(mockCaseDomain, 1)).createTasks(caseList, mockUOW);
+``` 
+
+On the very last line of the above code we are using the verify method to ensure that the createTasks method in the Cases class was called exactly one time with the caseList and mockUOW values passed to it. You might be looking at this and thinking, "But why Matt? Why would I actually care to this?". The answer is pretty simple. Even though your code in those classes isn't running, you still want to (really need to) verify that your code still decided to call it (or not call it), that you code didn't call the method more times than you were anticipating, etc. Remember, the major purpose of a unit test is to test that the logic in your class is working how you anticipate it to. Verifying that methods were called correctly is extremely important. If your class calls the wrong methods at the wrong time, super ultra terrible consequences could end up taking place.
+
+***
+### How to verify your mock data was altered by your class when it was sent to a mocked class (Matchers)
+
+Whoooo that's a long title, lol. Here's the dealio, sometimes you need to mock fake data to pass to your class you are testing and half the time that mocked data will get altered by the class you are truly testing (the one class we aren't mocking) and then sent in to another mocked classes method to be further processed. Chances are you'd like to verify that data was altered prior to sending it to your mocked classes method. Never fear my good ole pals, the [fflib_Match class](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_Match.cls) is here to help you do just that! Let's take a look at how we can use matchers to identify what exactly was passed into our mocked class's methods!
+
+```
+
+
+```
 
 ***
 
