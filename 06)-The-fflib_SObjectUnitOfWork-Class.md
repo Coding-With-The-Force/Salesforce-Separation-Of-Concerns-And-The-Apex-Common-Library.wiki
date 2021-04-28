@@ -119,8 +119,6 @@ This does not encompass all methods in the [fflib_SObjectUnitOfWork class](https
 21) _**[registerWork(IDoWork work)](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectUnitOfWork.cls#L199) -**_ Registers a callback method to be called after your work has been committed to the database.
 22) _**[commitWork()](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectUnitOfWork.cls#L597) -**_ Commits your unit of work (records registered) to the database. This should always be called last.   
 
-There are many other useful methods in the [fflib_SObjectUnitOfWork](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectUnitOfWork.cls) class, but the above methods are the major ones you'll leverage most frequently.
-
 ***
 
 ### Next Section
