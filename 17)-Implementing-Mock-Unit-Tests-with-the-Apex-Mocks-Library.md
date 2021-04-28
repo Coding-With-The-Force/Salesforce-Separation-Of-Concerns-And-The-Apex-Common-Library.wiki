@@ -289,6 +289,12 @@ So we can see, I think, that this is extremely useful in terms of verifying our 
 There are a ton more methods in the fflib_Match class that you can leverage to do virtually whatever you can think of, there's a list of those near the bottom of this page. Definitely check them out.
 
 ***
+### How to mock exceptions being thrown (this is THA BEST!!)
+
+***
+### How to test important method side-effects truly occured (Answering)
+
+***
 
 ### Apex Mocks Class and Method Cheat Sheet
 
