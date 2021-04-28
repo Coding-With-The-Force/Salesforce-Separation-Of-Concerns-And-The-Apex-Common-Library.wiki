@@ -52,7 +52,7 @@ uow.commitWork();
 
 1) Records within the same object that have lookups to each other are currently not supported. For example, if the Account object has a Lookup to itself, that relationship cannot be registered.
 
-2) You cannot do an all or none false database transactions.
+2) You cannot do all or none false database transactions without creating a custom IDML implementation.
 
 ```
 Database.insert(acctList, false);
