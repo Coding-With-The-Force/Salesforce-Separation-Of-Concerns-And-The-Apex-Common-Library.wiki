@@ -294,6 +294,21 @@ There are a ton more methods in the fflib_Match class that you can leverage to d
 ***
 ### How to test important method side-effects truly occured (Answering)
 
+[Additional Info on Answering](https://xonoxforce.wordpress.com/2017/03/31/answering-with-apex-mocks/)
+***
+### How to check method call order 
+
+[Additional Info on call order](https://xonoxforce.wordpress.com/2017/03/26/inorder-verify/)
+***
+
+### Apex Mocks Counters
+
+[Additional Info on Counters](https://xonoxforce.wordpress.com/2017/04/01/counters-in-apex-mocks-verifications/)
+
+***
+
+### How to generate fake data with Apex Mocks
+
 ***
 
 ### Apex Mocks Class and Method Cheat Sheet
