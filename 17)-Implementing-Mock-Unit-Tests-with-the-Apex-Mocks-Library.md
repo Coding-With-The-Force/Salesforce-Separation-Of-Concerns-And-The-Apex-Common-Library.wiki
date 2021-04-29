@@ -361,20 +361,61 @@ Also worth noting, don't forget to wrap methods you are truly testing (that will
 ***
 ### How to test important method side-effects truly occured (Answering)
 
+
+
 [Additional Info on Answering](https://xonoxforce.wordpress.com/2017/03/31/answering-with-apex-mocks/)
 ***
 ### How to check method call order 
 
+
 [Additional Info on call order](https://xonoxforce.wordpress.com/2017/03/26/inorder-verify/)
 ***
 
-### Apex Mocks Counters
+### Apex Mocks Counters (Counting method calls and adding descriptions)
+
+Counters counters counters... they're one of the simplest things to learn thankfully and also very useful! Basically you might want to know how many times a method in a mock class was called by the class you are currently unit testing. It helps to verify the logic in your code is only calling classes in the way you intended for it to call it. The syntax is pretty simple so lets get to learninnnnnnnn.
+
+When we are verifying method calls (as discussed in one of the above sections) we do the following:
+
+`((fflib_ISObjectUnitOfWork)mocks.verify(mockUOW)).registerDirty(caseMatchingList);`
+
+What if we wanna check whether the code operated only once though? We can check pretty easy by passing a second parameter to the verify method like so:
+
+`((fflib_ISObjectUnitOfWork)mocks.verify(mockUOW, mocks.times(1))).registerDirty(caseMatchingList);`
+
+The above code will verify that our method was not just called, but only called once. Pretty kewl right? But wait! There's more! Let's check out a bunch of different counter scenarios below.
+
+How to verify a method was called at least x times:
+
+`((fflib_ISObjectUnitOfWork)mocks.verify(mockUOW, mocks.atLeast(3))).registerDirty(caseMatchingList);`  
+
+How to verify a method was called at most x times:
+
+`((fflib_ISObjectUnitOfWork)mocks.verify(mockUOW, mocks.atMost(3))).registerDirty(caseMatchingList);`
+
+How to verify a method was called never:
+
+`((fflib_ISObjectUnitOfWork)mocks.verify(mockUOW, mocks.never())).registerDirty(caseMatchingList);`
+
+How to verify a method was called between x amount of times:
+
+`((fflib_ISObjectUnitOfWork)mocks.verify(mockUOW, mocks.between(1,5))).registerDirty(caseMatchingList);`
+
+Wow wow wow, so many options for so many scenarios, however I would be remiss if I didn't also should you the description method call you can chain to basically give you useful verification failure statements. Let's check that out right quick:
+
+`((fflib_ISObjectUnitOfWork)mocks.verify(mockUOW, mocks.times(2).description('Whoa champ, you didnt call this dirty method twice, try again broseph'))).registerDirty(caseMatchingList);`
+
+If your verification fails (and in turn your test class fails) you will now get that wonderful description to help you pinpoint the cause of your test failure a bit easier. That's pretty awesome opposum.
 
 [Additional Info on Counters](https://xonoxforce.wordpress.com/2017/04/01/counters-in-apex-mocks-verifications/)
 
 ***
 
 ### How to generate fake data with Apex Mocks
+
+If we couldn't produce fake records to pass to our mocked class methods to handle, honestly this whole setup would only be kinda good because we'd always be forced to do real DML transactions in our tests to create data, and if you didn't know the reason tests can take sooooooooooooo long is because of DML transactions. They take a crazy amount of time in comparison to everything else in your code (unless you've got quadruple inner for loops in your codebase somewhere... which you should address like right now, please stop reading this and fix it). So let's figure out how to make fake data using the Apex Mocks Library.
+
+ 
 
 ***
 
