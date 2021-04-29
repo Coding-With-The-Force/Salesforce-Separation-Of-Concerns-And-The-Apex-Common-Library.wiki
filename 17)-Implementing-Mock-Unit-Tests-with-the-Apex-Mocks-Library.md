@@ -423,7 +423,45 @@ _**Example method call to get a fake (but legal) Id:**_
 
 That will return to you a legal caseId! Pretty useful.
 
-**The next class on our list to cover here is the [fflib_ApexMocksUtils class](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_ApexMocksUtils.cls)**. This class has three accessible methods and they allow you to make in memory relationships between fake records and to setup formula field values for a fake record.
+**The next class on our list to cover here is the [fflib_ApexMocksUtils class](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_ApexMocksUtils.cls)**. This class has three accessible methods and they allow you to make in memory relationships between fake records and to setup formula field values for a fake record. Let's take a look at some examples below.
+
+**[makeRelationship(Type parentsType, List&lt;SObject> parents, SObjectField relationshipField, List&lt;List&lt;SObject>> children)](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_ApexMocksUtils.cls#L67) Example method call**:
+```
+//Example from: https://salesforce.stackexchange.com/questions/315832/mocking-related-objects-using-fflib
+Opportunity opportunityMock1 = new Opportunity(Id = fflib_IDGenerator.generate(Opportunity.SObjectType));
+
+//This basically creates a list of opportunities with child opportunity line items in the list in the OpportunityLineItems field
+List<Opportunity> opportunitiesWithProductsMock = (List<Opportunity>) fflib_ApexMocksUtils.makeRelationship(
+        List<Opportunity>.class,
+        new List<Opportunity>{
+                opportunityMock1
+        },
+        OpportunityLineItem.OpportunityId,
+        new List<List<OpportunityLineItem>>{
+                new List<OpportunityLineItem>{
+                        new OpportunityLineItem(Id = fflib_IDGenerator.generate(OpportunityLineItem.SObjectType)),
+                        new OpportunityLineItem(Id = fflib_IDGenerator.generate(OpportunityLineItem.SObjectType))
+                }
+        }
+);
+
+```
+
+**[makeRelationship(String parentTypeName, String childTypeName, List&lt;SObject> parents, String relationshipFieldName, List&lt;List&lt;SObject>> children)](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_ApexMocksUtils.cls#L79) Example method call**:
+
+```
+
+
+```
+
+
+**[setReadOnlyFields(SObject objInstance, Type deserializeType, Map<SObjectField, Object> properties)](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_ApexMocksUtils.cls#L98) Example method call**:
+
+```
+
+```
+
+
  
 
 ***
