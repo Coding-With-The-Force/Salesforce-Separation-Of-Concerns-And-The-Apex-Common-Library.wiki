@@ -415,6 +415,15 @@ If your verification fails (and in turn your test class fails) you will now get 
 
 If we couldn't produce fake records to pass to our mocked class methods to handle, honestly this whole setup would only be kinda good because we'd always be forced to do real DML transactions in our tests to create data, and if you didn't know the reason tests can take sooooooooooooo long is because of DML transactions. They take a crazy amount of time in comparison to everything else in your code (unless you've got quadruple inner for loops in your codebase somewhere... which you should address like right now, please stop reading this and fix it). So let's figure out how to make fake data using the Apex Mocks Library.
 
+The first class on our list in the Apex Mocks library to check out is the [fflib_IDGenerator class](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_IDGenerator.cls). Inside this class there is a single method, [generate(Schema.SObjectType sobjectType)](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_IDGenerator.cls#L34) and its purpose is to take an SObjectType and return an appropriate Id for it. This is super useful because if you need to fake that a record already exists in the system, or that a record is parented to another record, you need an Id. You'll likely use this method a ton.
+
+Example method call to get a fake (but legal) Id:
+
+`Id mockCaseId = fflib_IDGenerator.generate(Case.SObjectType);`
+
+That will return to you a legal caseId! Pretty useful.
+
+The next class on our list to cover here is the [fflib_ApexMocksUtils class](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_ApexMocksUtils.cls). This class has three accessible methods and they allow you to make in memory relationships between fake records and to setup formula field values for a fake record.
  
 
 ***
