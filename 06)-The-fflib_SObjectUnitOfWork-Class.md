@@ -59,6 +59,8 @@ Database.insert(acctList, false);
 ```  
 3) To send emails with the Apex Commons UOW you must utilize the special registerEmail method.
 
+4) It does not manage FLS and CRUD without implementing a custom class that implements the IDML interface and does that for you. 
+
 To do these things in your own way you would need to make a new class that implements the [fflib_SObjectUnitOfWork's IDML interface](https://github.com/apex-enterprise-patterns/fflib-apex-common/blob/master/sfdx-source/apex-common/main/classes/fflib_SObjectUnitOfWork.cls#L87) which we'll cover below
 
 ***
@@ -72,19 +74,19 @@ _Example of an IDML Class_
 //Implementing this class allows you to overcome to limitations of the regular unit of work class.
 public with sharing class IDML_Example implements fflib_SObjectUnitOfWork.IDML
 {
-    void dmlInsert(List<SObject> objList){
+    public void dmlInsert(List<SObject> objList){
         //custom insert logic here
     }
-    void dmlUpdate(List<SObject> objList){
+    public void dmlUpdate(List<SObject> objList){
         //custom update logic here
     }
-    void dmlDelete(List<SObject> objList){
+    public void dmlDelete(List<SObject> objList){
         //custom delete logic here
     }
-    void eventPublish(List<SObject> objList){
+    public void eventPublish(List<SObject> objList){
         //custom event publishing logic here
     }
-    void emptyRecycleBin(List<SObject> objList){
+    public void emptyRecycleBin(List<SObject> objList){
         //custom empty recycle bin logic here
     }
 }
