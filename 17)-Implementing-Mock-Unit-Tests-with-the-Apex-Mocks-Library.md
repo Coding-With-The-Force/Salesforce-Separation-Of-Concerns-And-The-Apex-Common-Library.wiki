@@ -291,6 +291,71 @@ There are a ton more methods in the fflib_Match class that you can leverage to d
 ***
 ### How to mock exceptions being thrown (this is THA BEST!!)
 
+If you don't care about time savings for test runs to get your code into production, you should pick up mocking to allow for easier exception testing at the very least. IT IS SO MUCH EASIER TO VERIFY EXCEPTIONS!!!! A magical thing that honestly can't be beat. Tons of errors that you should rightfully handle in a ton of situations (like record locking errors) are borderline impossible to test with real data... this makes it possible. Some people out there might be like, "Hah, but I don't even catch my exceptions why should I care?". To that I say, time to change my guy, lol, you need to catch those bad boiz, trust me. Anywhooo, let's get right to it! How do we mock our exceptions to make testing exceptions so simple and so glorious? Let's checkout the code below:
+
+Here's an example of mocking an error when the method returns nothing:
+```
+fflib_ApexMocks mocks = new fflib_ApexMocks();
+fflib_SObjectUnitOfWork mockUOW = (fflib_SObjectUnitOfWork) mocks.mock(fflib_SObjectUnitOfWork.class);
+
+mocks.startStubbing();
+//This right here is what's doing the mock error throwing!! Basically we're saying, when the commitWork method in our
+//mockUOW class is called by the method we are truly testing, please throw a new DMLException. 
+((fflib_SObjectUnitOfWork)mocks.doThrowWhen(new DmlException(), mockUOW)).commitWork();
+mocks.stopStubbing();
+
+Application.UOW.setMock(mockUOW);
+
+try{
+    Test.startTest();
+    //Calling the method we're actually testing (this is a real method call)
+    Task_Service.createTasks(caseIds, Case.SObjectType);
+    Test.stopTest();
+}
+catch(Exception e){
+    //Because we are throwing an exception in our stubs we need to wrap our real
+    //method call in a try catch and figure out whether or not it actually threw the
+    //exception we anticipated it throwing.
+    System.assert(e instanceof DmlException);
+}
+```
+
+Here's a similar example but with a method that returns data:
+
+```
+fflib_ApexMocks mocks = new fflib_ApexMocks();
+Case_Selector mockCaseSelector = (Case_Selector) mocks.mock(Case_Selector.class);
+
+mocks.startStubbing();
+//These two methods must be stubbed for selectors if using apex common library
+mocks.when(mockCaseSelector.sObjectType()).thenReturn(Case.SObjectType);
+mocks.when(mockCaseSelector.selectSObjectsById(caseIds)).thenReturn(caseList);
+
+//This right here is what's doing the mock error throwing!! Basically we're saying, when the selectRecordsForTasks method in our
+//mockCaseSelector class is called by the method we are truly testing, please throw a new DMLException. 
+mocks.when(mockCaseSelector.selectRecordsForTasks()).thenThrow(new DmlException());
+mocks.stopStubbing();
+
+Application.selector.setMock(mockCaseSelector);
+
+try{
+    Test.startTest();
+    //Calling the method we're actually testing (this is a real method call)
+    Task_Service.createTasks(caseIds, Case.SObjectType);
+    Test.stopTest();
+}
+catch(Exception e){
+    //Because we are throwing an exception in our stubs we need to wrap our real
+    //method call in a try catch and figure out whether or not it actually threw the
+    //exception we anticipated it throwing.
+    System.assert(e instanceof DmlException);
+}
+```
+
+You can see that there's a small difference between the two. For the method that actually returns data the chain of events is a bit easier to follow `mocks.when(mockCaseSelector.selectRecordsForTasks()).thenThrow(new DmlException());`. This basically is just saying, when we call the mock selector class's selectRecordsForTasks class then we need to throw a new DMLException.
+
+For the method that doesn't return any data (a void method) the syntax is a little different ` ((fflib_SObjectUnitOfWork)mocks.doThrowWhen(new DmlException(), mockUOW)).commitWork()`. You can see that instead of using the `mocks.when(method).thenThrow(exception)` setup we are now using the doThrowWhen method, which kinda combines the `when(method).thenThrow(exception)` into a single statement. You can also see it takes two parameters, the first is the exception you want to throw and the second is the mocked class you are attaching this exception throwing event to. Then you have to cast this  `mocks.doThrowWhen(exception, mockedClass)` to the class type it will end up representing, wrap it in parenthesis and call the method you intend it to throw an error on. Weird setup, awesomely simple exception testing though.
+
 ***
 ### How to test important method side-effects truly occured (Answering)
 
