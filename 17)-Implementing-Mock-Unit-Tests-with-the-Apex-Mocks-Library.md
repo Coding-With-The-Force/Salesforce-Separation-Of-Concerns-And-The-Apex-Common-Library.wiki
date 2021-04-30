@@ -208,6 +208,46 @@ public with sharing class Task_Service_Impl_Test
 ```
 As you can see, in this example we no longer leverage dependency injection to get our mock unit tests up and running. Instead we use the setMock method available on all of the inner factory classes in <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/04)-The-fflib_Application-Class" target="_blank">the fflib_Application class</a> to setup our mock class for our unit test. It makes things a bit easier in the long run.
 
+Now that we've seen how to setup a mock class with or without Apex Common, let's figure out all the cool things Apex Mocks has to allow you to assert your logic operated in the way you anticipated it would! We'll start with a section on what stubbing is below!
+
+***
+### What is Stubbing and how to Stub
+
+Soooooo, what exactly is stubbing? Basically it's the act of providing fake return responses for a mocked class's methods and it's super extra important when setting up your unit tests because without them, well frankly nothing is gonna work. So let's check out how to do stubbing below:
+
+```
+Id mockCaseId = fflib_IDGenerator.generate(Case.SObjectType);
+List<Case> caseList = new List<Case>{new Case(Id = mockCaseId, Subject = 'Hi', Status = 'New', Origin = 'Email')};
+
+//Creating the mock/fake version of our case selector class
+fflib_ApexMocks mocks = new fflib_ApexMocks();
+Case_Selector mockCaseSelector = (Case_Selector) mocks.mock(Case_Selector.class);
+
+//Here is where we start stubbing our fake return values from our methods that will be called by the actual class we are testing.
+//You need to initialize our mock stubbing by using the mocks.startStubbing method.
+mocks.startStubbing();
+mocks.when(mockCaseSelector.sObjectType()).thenReturn(Case.SObjectType);
+mocks.when(mockCaseSelector.selectSObjectsById(caseIds)).thenReturn(caseList);
+//This is basically saying, "hey, when the method we're testing calls the selectRecordsForTasks method on our mocked case selector
+//please always return this caseList."
+mocks.when(mockCaseSelector.selectRecordsForTasks()).thenReturn(caseList);
+mocks.stopStubbing();
+//Don't forget to stop stubbing!! Very importante!
+
+//Make sure to do your stubbing before sending your mock class to your application factory class!!!
+Application.selector.setMock(mockCaseSelector);
+
+//Doing the test of the actual method that will call those mocked class's stubbed methods above. Make sure to create the mock classes and the stubbed
+//method responses for your classes before doing this test!
+Test.startTest();
+Task_Service.createTasks(caseIds, Case.SObjectType);
+Test.stopTest();
+```
+
+Alright, let's go over this a bit (and if you didn't read the comments in the code outlined above please do!). The first thing you should know is that you should only be creating stubbed methods for methods that are actually called by the real method you are actually testing (in our case, the Task_Service.createTasks method). Now that we've clarified that, let's break down one of our stubs that we built out for the methods in our mocked class. Take this stub 'mocks.when(mockCaseSelector.selectRecordsForTasks()).thenReturn(caseList);', what we are efficitively saying here is, when our mockCaseSelector's selectRecordsForTasks method is called, let's always return the caseList value. Not too complicated but maybe confusing if you've never seen the syntax before. 
+
+Hopefully this has helped explain the basic concept of stubbing alright, there's more we can do with stubbing in regards to throwing fake errors, so be sure to check out the, "How to mock exceptions being thrown" section below for more information on that subject.
+
 ***
 
 ### How to verify the class you're actually testing appropriately called your mock class methods
