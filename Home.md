@@ -30,5 +30,5 @@ If you believe there is any information missing from this guide or that it needs
 
 ### Example Scenarios (Practice Time!)
 
-1) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/1)-Example-Apex-Commons-Scenario-Building-an-Abstract-Case-Management-System" target="_blank">Example Apex Commons Scenario - Building an Abstract Case Management System</a>
-2) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/2)-Example-Apex-Mocks-Scenario-Mocking-the-Abstract-Case-Management-System" target="_blank">Example Apex Mocks Scenario - Mocking the Abstract Case Management System</a> 
+1) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/18)-Example-Apex-Commons-Scenario-Building-an-Abstract-Case-Management-System" target="_blank">Example Apex Commons Scenario - Building an Abstract Case Management System</a>
+2) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/19)-Example-Apex-Mocks-Scenario-Mocking-the-Abstract-Case-Management-System" target="_blank">Example Apex Mocks Scenario - Mocking the Abstract Case Management System</a> 
