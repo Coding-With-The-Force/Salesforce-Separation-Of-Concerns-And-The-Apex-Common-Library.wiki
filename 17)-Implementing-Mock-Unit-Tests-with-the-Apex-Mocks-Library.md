@@ -449,17 +449,37 @@ List<Opportunity> opportunitiesWithProductsMock = (List<Opportunity>) fflib_Apex
 **[makeRelationship(String parentTypeName, String childTypeName, List&lt;SObject> parents, String relationshipFieldName, List&lt;List&lt;SObject>> children)](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_ApexMocksUtils.cls#L79) Example method call**:
 
 ```
-
-
+//This is basically the same method as above, but you can pass in String to determine the object and relationship instead of types. I would
+//use the method above unless this one was 110% necessary.
+List<Opportunity> opportunitiesWithProductsMock = (List<Opportunity>) fflib_ApexMocksUtils.makeRelationship(
+        'Opportunity',
+        'OpportunityLineItem',
+        new List<Opportunity>{
+                opportunityMock1
+        },
+        'OpportunityId',
+        new List<List<OpportunityLineItem>>{
+                new List<OpportunityLineItem>{
+                        new OpportunityLineItem(Id = fflib_IDGenerator.generate(OpportunityLineItem.SObjectType)),
+                        new OpportunityLineItem(Id = fflib_IDGenerator.generate(OpportunityLineItem.SObjectType))
+                }
+        }
+);
 ```
-
 
 **[setReadOnlyFields(SObject objInstance, Type deserializeType, Map<SObjectField, Object> properties)](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_ApexMocksUtils.cls#L98) Example method call**:
 
 ```
-
+//Code from: https://github.com/apex-enterprise-patterns/fflib-apex-mocks
+Account acc = new Account();
+Integer mockFormulaResult = 10;
+//This will allow you to set read only fields on your objects, such as the formula field below. Pretty useful!
+acc = (Account)fflib_ApexMocksUtils.setReadOnlyFields(
+		acc,
+		Account.class,
+		new Map<SObjectField, Object> {Account.Your_Formula_Field__c => mockFormulaResult}
+);
 ```
-
 
 ***
 
@@ -471,4 +491,4 @@ List<Opportunity> opportunitiesWithProductsMock = (List<Opportunity>) fflib_Apex
 
 ### Next Section
 
-That's it! You're done! You can go back to the [home page here.](https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki)
+That's it! You're done! Thank god... I'm tired of writing this thing. You can go back to the [home page here.](https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki)
