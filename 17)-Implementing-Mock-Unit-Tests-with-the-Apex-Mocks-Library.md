@@ -361,14 +361,13 @@ Also worth noting, don't forget to wrap methods you are truly testing (that will
 ***
 ### How to test important method side-effects truly occured (Answering)
 
+It is not at all uncommon to have parameters passed into a method by reference and for that method to update those parameters but not pass them back. Some people refer to this as method side effects. To truly do good unit tests however we should mock those side effects as well. That is where the [fflib_Answer interface](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_Answer.cls) comes into play! Now, unlike most things I've written about in this series, there is a blog post by Eric Kintzer that already exists for this apex mocks topic that is excellent and well... frankly I don't need to re-invent the wheel here. Please go check out how to do [Answering with Apex Mocks here.](https://cropredysfdc.com/2019/05/03/apexmocks-answers-and-void-no-argument-domain-methods/) .
 
-
-[Additional Info on Answering](https://xonoxforce.wordpress.com/2017/03/31/answering-with-apex-mocks/)
 ***
 ### How to check method call order 
 
+Sometimes when you are doing unit tests it's extremely important to verify the order in which your methods were called. Maybe, depending on what data your method receives your mock class's methods could be called in varying orders. It's best to check that the code is actually doing that! If you do need to check for that in your code, no worries, that is why the [fflib_InOrder class](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_InOrder.cls) exists! Thankfully this is yet another area I really don't need to cover again in this guide as a good blog post exists covering this topic as well! If you need to check method ordering in your unit testing, [please check out the blog post here!](https://xonoxforce.wordpress.com/2017/03/26/inorder-verify/)
 
-[Additional Info on call order](https://xonoxforce.wordpress.com/2017/03/26/inorder-verify/)
 ***
 
 ### Apex Mocks Counters (Counting method calls and adding descriptions)
@@ -460,73 +459,6 @@ List<Opportunity> opportunitiesWithProductsMock = (List<Opportunity>) fflib_Apex
 ```
 
 ```
-
-
- 
-
-***
-
-### Apex Mocks Class and Method Cheat Sheet
-
-There are a ton of classes, and a ton of methods in those classes, in the Apex Mocks library. I'm going to highlight the most frequently used methods in each class and how and when to leverage them. There are more methods in these classes, but if you end up needing them you'll have to do the research for yourself (unless I end up updating this someday... or someone else adds them out of the kindness of their heart).
-
-**_[fflib_Answer Interface](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_Answer.cls)_** - This interface is used to build a class that will allow you to fake multiple events in a method (more or less). It allows you to use the thenAnswer(fflib_Answer myAnswer) method in the ApexMocks class.
-
----
-**_[fflib_AnyOrder Class](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_AnyOrder.cls)_** - No need to use this, around for backwards compatibility purposes I believe.
-
----
-**_[fflib_ApexMocks Class](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_ApexMocks.cls)_** - This class is the heart and soul of the ApexMocks Library. You use this class to initialize your create your stub/mock/fake instances of your classes in your unit tests. Every single test class should utilize this class if nothing else.
-
----
-**_[fflib_ApexMocksUtils Class](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_ApexMocksUtils.cls)_** - 
-
----
-
-**_[fflib_ArgumentCaptor Class](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_ArgumentCaptor.cls)_** - 
-
----
-
-**_[fflib_IDGenerator Class](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_IDGenerator.cls)_** - You can use this class to generate fake ids for the mock records you are going to work with. This prevents you from having to do DML to get an id setup.  
-
-_[generate(Schema.SObjectType sobjectType)](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_IDGenerator.cls#L34)_ - Pass in an SObject type to this method to get a fake object id returned to you.
-
----
-
-**_[fflib_InOrder Class](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_InOrder.cls)_** - 
-
----
-
-**_[fflib_InvocationOnMock Class](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_InvocationOnMock.cls)_** - 
-
----
-
-**_[fflib_Match Class](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_Match.cls)_** - 
-
----
-
-**_[fflib_MatcherDefinitions Class](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_MatcherDefinitions.cls)_** -
-
----
-
-**_[fflib_MethodCountRecorder Class](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_MethodCountRecorder.cls)_** - 
-
----
-
-**_[fflib_MethodReturnValue Class](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_MethodReturnValue.cls)_** - 
-
----
-
-**_[fflib_MethodReturnValueRecorder Class](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_MethodReturnValueRecorder.cls)_** - 
-
----
-
-**_[fflib_System Class](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_System.cls)_** - 
-
-
----
-
-**_[fflib_VerificationMode Class](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/blob/master/sfdx-source/apex-mocks/main/classes/fflib_VerificationMode.cls)_** - 
 
 
 ***
