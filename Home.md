@@ -25,3 +25,11 @@ If you believe there is any information missing from this guide or that it needs
 15) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/15)-The-Difference-Between-Unit-Tests-and-Integration-Tests" target="_blank">The Difference Between Unit Tests and Integration Tests</a>
 16) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/16)-Unit-Test-Mocks-with-Separation-of-Concerns" target="_blank">Unit Test Mocks with Separation of Concerns</a>  
 17) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/17)-Implementing-Mock-Unit-Tests-with-the-Apex-Mocks-Library" target="_blank">Implementing Mock Unit Testing with Apex Mocks</a>
+
+***
+
+**_Wanna Check Out More Coding With The Force Tutorials?_**
+
+If you liked this guide then go check out my [my YouTube channel](https://www.youtube.com/c/CodingWithTheForce) for all of my Salesforce dev tutorials! I go over everything from Apex to LWC. I promise it's worth your time!
+
+If you're more of a reader I also have a [blog here](https://codingwiththeforce.com/) where I go over tons of Salesforce development topics!
