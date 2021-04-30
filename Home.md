@@ -28,7 +28,7 @@ If you believe there is any information missing from this guide or that it needs
 
 ***
 
-**_Wanna Check Out More Coding With The Force Tutorials?_**
+**_Moar Salesforce Development Halp_**
 
 If you liked this guide then go check out my [my YouTube channel](https://www.youtube.com/c/CodingWithTheForce) for all of my Salesforce dev tutorials! I go over everything from Apex to LWC. I promise it's worth your time!
 
