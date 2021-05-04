@@ -22,8 +22,8 @@ This wiki hopes to simplify the concept of [Separation of Concerns](https://en.w
 13) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/13)-The-Selector-Layer " target="_blank">The Selector Layer</a> 
 14) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/14)-Implementing-the-Selector-Layer-with-the-Apex-Common-Library" target="_blank">Implementing the Selector Layer with the Apex Common Library </a>
 15) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/15)-The-Difference-Between-Unit-Tests-and-Integration-Tests" target="_blank">The Difference Between Unit Tests and Integration Tests</a>
-16) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/16)-Unit-Test-Mocks-with-Separation-of-Concerns" target="_blank">Unit Test Mocks with Separation of Concerns</a>  
-17) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/17)-Implementing-Mock-Unit-Tests-with-the-Apex-Mocks-Library" target="_blank">Implementing Mock Unit Testing with Apex Mocks</a>
+16) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/16)-Unit-Test-Mocks-with-Separation-of-Concerns" target="_blank">Unit Testing and Separation of Concerns</a>  
+17) <a href="https://github.com/Coding-With-The-Force/Salesforce-Separation-Of-Concerns-And-The-Apex-Common-Library/wiki/17)-Implementing-Mock-Unit-Tests-with-the-Apex-Mocks-Library" target="_blank">Implementing Unit Testing with Apex Mocks</a>
 
 ***
 
