@@ -1,4 +1,10 @@
-# Implementing the Selector Layer with the Apex Common Library 
+# Implementing the Selector Layer with the Apex Common Library
+
+### Video Tutorial 
+
+[![Implementing the Selector Layer with the Apex Common Library](https://yt-embed.herokuapp.com/embed?v=-ZZbRA2-Gew)](https://youtu.be/-ZZbRA2-Gew "Implementing the Selector Layer with the Apex Common Library")
+
+*** 
 
 ### The Template for every Selector Class you create
 
