@@ -2,7 +2,7 @@
 
 ### Video Tutorial 
 
-[![The Factory Pattern](https://yt-embed.herokuapp.com/embed?v=TAegJdt_z7c)](https://www.youtube.com/watch?v=TAegJdt_z7c "The Factory Pattern")
+[![The Factory Pattern](https://yt-embed.herokuapp.com/embed?v=TAegJdt_z7c)](https://youtu.be/TAegJdt_z7c "The Factory Pattern")
 
 ***
 
