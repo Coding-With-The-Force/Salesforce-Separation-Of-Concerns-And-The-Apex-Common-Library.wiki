@@ -1,6 +1,8 @@
 # Introduction to the Apex Common Library
 
-### Video Tutorial
+### Video Tutorial 
+
+[![Introduction to the Separation of Concerns Design Principle](https://yt-embed.herokuapp.com/embed?v=nU4TKRFzdx4)](https://youtu.be/3JmWECi77zU "Introduction to the Separation of Concerns Design Principle")
 
 ***
 
