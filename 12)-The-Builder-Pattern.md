@@ -1,5 +1,11 @@
 # The Builder Pattern
 
+### Video Tutorial 
+
+[![The Builder Pattern](https://yt-embed.herokuapp.com/embed?v=frke3NN0F90)](https://youtu.be/frke3NN0F90 "The Builder Pattern")
+
+***
+
 ### What is the Builder Pattern?
 
 [The Builder Pattern](https://refactoring.guru/design-patterns/builder) is a [Creational Design Pattern](https://refactoring.guru/design-patterns/creational-patterns) that allows you to construct a complex object one step at a time. Think about the construction of a car or your house or maybe something less complicated, like the construction of a desktop computer. When you're creating a new desktop computer you have to make a ton of selections to build the computer. You have to get the right cpu, motherboard, etc. Instead of passing all that selection information into a class that constructed the computer, it'd be a lot nicer to build it step by step. Let's check out some examples:
