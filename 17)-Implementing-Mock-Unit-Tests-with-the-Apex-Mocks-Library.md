@@ -1,5 +1,11 @@
 # Implementing Mock Unit Testing with Apex Mocks
 
+### Video Tutorial 
+
+[![Implementing Unit Testing with Apex Mocks](https://yt-embed.herokuapp.com/embed?v=PLSrLc6jjwQ)](https://youtu.be/PLSrLc6jjwQ "Implementing Unit Testing with Apex Mocks")
+
+***
+
 ### What is Apex Mocks?
 
 [Apex Mocks](https://github.com/apex-enterprise-patterns/fflib-apex-mocks) is unit test mocking framework for Apex that was inspired by the very popular [Java Mockito framework](https://site.mockito.org/). The Apex Mocks framework is also built using [Salesforce's Stub API](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_testing_stub_api.htm) which is a good thing, there are mocking frameworks in existence that do not leverage the Stub API... you shouldn't use them as they are considerably less performant. In fact, as a remnant of the past, Apex Mocks still has an option to not use the Stub API, don't use it.
