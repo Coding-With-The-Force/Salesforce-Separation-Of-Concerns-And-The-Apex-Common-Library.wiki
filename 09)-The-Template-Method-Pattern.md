@@ -1,5 +1,11 @@
 # The Template Method Pattern
 
+### Video Tutorial 
+
+[![The Template Method Pattern](https://yt-embed.herokuapp.com/embed?v=czTH_cGNNvI)](https://youtu.be/czTH_cGNNvI "The Template Method Pattern")
+
+***
+
 ### What is the Template Method Pattern?
 
 The [Template Method Pattern](https://youtu.be/7ocpwK9uesw) is one of the more popular [Behavioral Design Pattern](https://sourcemaking.com/design_patterns/behavioral_patterns). The Template Design Pattern basically is creating a genericized skeleton class that a sub class can  extend and add functionality to. The genericized skeleton class has some core functionality pre-built, but expects you to fill out (although not explicitly) other overridable methods in your sub class, to actually get much benefit out of it. Most trigger frameworks in existence leverage the Template Method Pattern. In fact there are a lot of frameworks in existence out there that leverage this pattern and I'm not even sure the creators know they leveraged it.
