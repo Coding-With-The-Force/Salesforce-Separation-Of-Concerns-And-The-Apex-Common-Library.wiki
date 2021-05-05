@@ -1,5 +1,11 @@
 # The Unit of Work Pattern
 
+### Video Tutorial 
+
+[![The Unit of Work Pattern](https://yt-embed.herokuapp.com/embed?v=ugr7OCZ3ZOM)](https://youtu.be/ugr7OCZ3ZOM "The Unit of Work Pattern")
+
+***
+
 ### What is the Unit of Work Pattern (UOW) 
 
 A [Unit of Work](https://martinfowler.com/eaaCatalog/unitOfWork.html), "Maintains a list of objects affected by a business transaction and coordinates the writing out of changes and the resolution of concurrency problems".
