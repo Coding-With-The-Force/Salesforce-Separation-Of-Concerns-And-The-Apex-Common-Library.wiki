@@ -1,5 +1,11 @@
 # The Difference Between Unit Tests and Integration Tests
 
+### Video Tutorial 
+
+[![The Difference between Unit Tests and Integration Tests](https://yt-embed.herokuapp.com/embed?v=SSJ1E31F6ek)](https://youtu.be/SSJ1E31F6ek "The Difference between Unit Tests and Integration Tests")
+
+***
+
 ### What is Unit Testing?
 
 Unit Testing, is a way to test the logic in one class and ONLY one class at a time. Most classes in your system at some point do one of the following:
