@@ -2,7 +2,7 @@
 
 ### Video Tutorial 
 
-[![Introduction to the Apex Common Library](https://yt-embed.herokuapp.com/embed?v=nU4TKRFzdx4)](https://www.youtube.com/watch?v=3JmWECi77zU "Introduction to the Apex Common Library")
+[![Introduction to the Apex Common Library](https://yt-embed.herokuapp.com/embed?v=3JmWECi77zU)](https://www.youtube.com/watch?v=3JmWECi77zU "Introduction to the Apex Common Library")
 
 ***
 
