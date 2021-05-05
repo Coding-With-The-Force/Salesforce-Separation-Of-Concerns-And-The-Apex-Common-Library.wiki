@@ -1,5 +1,11 @@
 # The Selector Layer
 
+### Video Tutorial 
+
+[![The Selector Layer](https://yt-embed.herokuapp.com/embed?v=cPU6D-TpLvs)](https://youtu.be/cPU6D-TpLvs "The Selector Layer")
+
+***
+
 ### What is the Selector Layer
 
 The Selector Layer is Salesforce is based off [Martin Fowler's Data Mapper Layer concept](https://martinfowler.com/eaaCatalog/dataMapper.html). It's, "a layer of Mappers that moves data between objects and a database while keeping them independent of each other and the Mapper itself".
