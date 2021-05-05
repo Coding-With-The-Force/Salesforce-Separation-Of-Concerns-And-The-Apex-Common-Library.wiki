@@ -1,5 +1,11 @@
 # Implementing The Domain Layer with the Apex Common Library
 
+### Video Tutorial 
+
+[![Implementing the Domain Layer with The Apex Common Library](https://yt-embed.herokuapp.com/embed?v=9kbUvY1uMIE)](https://youtu.be/9kbUvY1uMIE "Implementing the Domain Layer with The Apex Common Library")
+
+***
+
 ### The template for every Domain Class you create
 
 Every Domain layer class you create for an object should at minimum have the following logic in it for it to work as expected.
