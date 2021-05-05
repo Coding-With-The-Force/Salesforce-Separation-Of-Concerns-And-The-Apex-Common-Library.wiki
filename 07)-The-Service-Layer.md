@@ -1,5 +1,11 @@
 # The Service Layer
 
+### Video Tutorial 
+
+[![The Service Layer](https://yt-embed.herokuapp.com/embed?v=5tM_MHV1ypY)](https://youtu.be/5tM_MHV1ypY "The Service Layer")
+
+***
+
 ### What is the Service Layer?
 
 The Service Layer, "Defines an application's boundaries with a layer of services that establishes a set of available operations and coordinates the application's response in each operation". - Martin Fowler
