@@ -1,5 +1,11 @@
 # The Domain Layer
 
+### Video Tutorial 
+
+[![The Domain Layer](https://yt-embed.herokuapp.com/embed?v=ZUDwBW2PftA)](https://youtu.be/ZUDwBW2PftA "The Domain Layer")
+
+***
+
 ### What is the Domain Layer?
 
 The Domain Layer is, ["An object model of the domain that incorporates both behavior and data"](https://martinfowler.com/eaaCatalog/domainModel.html). - Martin Fowler  
